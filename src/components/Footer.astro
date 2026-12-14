@@ -1,154 +1,159 @@
 ---
-import { business, content, type Locale, phoneHref } from '../data/site';
+import { Clock, MapPin, Phone } from 'lucide-react';
+import Logo from './Logo.astro';
+import { getAreas, getServices, ui } from '../data/content';
+import {
+  business,
+  homePath,
+  htmlLang,
+  phoneHref,
+  type Alternates,
+  type Locale,
+} from '../data/site';
 
 interface Props {
   locale: Locale;
+  alternates: Alternates;
 }
 
+const { locale, alternates } = Astro.props;
+const t = ui[locale];
+const other: Locale = locale === 'en' ? 'es' : 'en';
+const services = getServices(locale);
+const areas = getAreas(locale);
 const currentYear = new Date().getFullYear();
-const { locale } = Astro.props;
-const copy = content[locale];
 ---
 
-<footer class="w-full bg-primary text-white pt-20 pb-10">
-  <div
-    class="max-w-7xl mx-auto px-6 md:px-16 grid grid-cols-1 md:grid-cols-3 gap-12 items-start text-center md:text-left"
-  >
-    <!-- Branding -->
-    <div class="flex flex-col items-center md:items-start">
-      <div class="flex items-center gap-3 mb-6 text-white">
-        <!-- Compass icon -->
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="32"
-          height="32"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="text-secondary"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="10"></circle>
-          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
-        </svg>
-        <h2 class="font-display text-2xl md:text-3xl tracking-wide leading-tight">
-          Beraja<br />Remodeling
-        </h2>
-      </div>
-      <p class="text-white/50 text-body-md max-w-sm">
-        {copy.footer.summary}
-      </p>
-    </div>
-
-    <!-- Contact info -->
-    <div class="flex flex-col items-center md:items-start md:pl-10">
-      <div class="flex items-center gap-3 mb-6 text-white/80">
-        <!-- PhoneCall icon -->
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="text-secondary"
-          aria-hidden="true"
-        >
-          <path
-            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.46 2 2 0 0 1 3.6 1.28h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.59a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.72 16z"
-          ></path>
-          <path d="M23 11a12 12 0 0 0-12-12"></path>
-          <path d="M23 7a8 8 0 0 0-8-8"></path>
-          <path d="M23 3a4 4 0 0 0-4-4"></path>
-        </svg>
-        <h3 class="text-label-caps tracking-widest text-white/70">{copy.footer.contact}</h3>
-      </div>
-      <div class="flex flex-col gap-3">
-        {
-          business.phones.map((phone) => (
-            <a
-              href={phoneHref(phone)}
-              class="text-body-md text-white/80 hover:text-secondary transition-colors font-mono"
-            >
-              {phone}
-            </a>
-          ))
-        }
-      </div>
-    </div>
-
-    <!-- Social / Location Links -->
-    <div class="flex flex-col items-center md:items-end">
-      <h3 class="text-label-caps text-white/70 mb-6">{copy.footer.local}</h3>
-      <div class="flex items-center gap-4">
-        <a
-          href={business.mapUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Our Location"
-          class="w-14 h-14 flex items-center justify-center border border-white/20 hover:border-secondary group transition-colors"
-        >
-          <!-- MapPin icon -->
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="text-white/70 group-hover:text-secondary transition-colors"
-            aria-hidden="true"
-          >
-            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
-            <circle cx="12" cy="10" r="3"></circle>
-          </svg>
-        </a>
+<footer class="bg-primary-deep pt-16 pb-28 text-white md:pt-20 md:pb-10">
+  <div class="container-page grid gap-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
+    <div>
+      <a href={homePath(locale)} aria-label={`${business.shortName} · ${t.nav.home}`}>
+        <Logo onDark />
+      </a>
+      <p class="text-body-md mt-6 max-w-sm text-white/60">{t.footer.summary}</p>
+      <div class="mt-6 flex items-center gap-3">
         <a
           href={business.facebookUrl}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Facebook"
-          class="w-14 h-14 flex items-center justify-center border border-white/20 hover:border-secondary group transition-colors"
+          class="grid h-11 w-11 place-items-center border border-white/20 text-white/70 transition-colors hover:border-secondary-light hover:text-secondary-light"
         >
-          <!-- Facebook icon -->
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
+            width="20"
+            height="20"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.5"
+            stroke-width="1.6"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="text-white/70 group-hover:text-secondary transition-colors"
             aria-hidden="true"
           >
             <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
           </svg>
         </a>
+        <a
+          href={business.mapUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Google Maps"
+          class="grid h-11 w-11 place-items-center border border-white/20 text-white/70 transition-colors hover:border-secondary-light hover:text-secondary-light"
+        >
+          <MapPin size={20} />
+        </a>
       </div>
+    </div>
+
+    <nav aria-label={t.footer.servicesHeading}>
+      <h2 class="text-label-caps mb-5 text-secondary-light">{t.footer.servicesHeading}</h2>
+      <ul class="flex flex-col gap-3">
+        {
+          services.map((service) => (
+            <li>
+              <a href={service.path} class="text-[15px] text-white/75 transition-colors hover:text-white">
+                {service.linkLabel}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <nav aria-label={t.footer.areasHeading}>
+      <h2 class="text-label-caps mb-5 text-secondary-light">{t.footer.areasHeading}</h2>
+      <ul class="flex flex-col gap-3">
+        <li>
+          <a href={homePath(locale)} class="text-[15px] text-white/75 transition-colors hover:text-white">
+            Gainesville, FL
+          </a>
+        </li>
+        {
+          areas.map((area) => (
+            <li>
+              <a href={area.path} class="text-[15px] text-white/75 transition-colors hover:text-white">
+                {area.name}, FL
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="text-label-caps mb-5 text-secondary-light">{t.footer.contactHeading}</h2>
+      <address class="flex flex-col gap-4 text-[15px] not-italic text-white/75">
+        <p class="font-semibold text-white">{business.name}</p>
+        <a
+          href={business.mapUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex gap-3 transition-colors hover:text-white"
+        >
+          <MapPin size={18} className="mt-0.5 shrink-0 text-secondary-light" />
+          <span>
+            {business.address.street}<br />
+            {`${business.address.city}, ${business.address.region} ${business.address.postalCode}`}
+          </span>
+        </a>
+        <div class="flex gap-3">
+          <Phone size={18} className="mt-0.5 shrink-0 text-secondary-light" />
+          <ul class="flex flex-col gap-1">
+            {
+              business.phones.map((phone) => (
+                <li>
+                  <a href={phoneHref(phone)} class="transition-colors hover:text-white">
+                    {phone}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="flex gap-3">
+          <Clock size={18} className="mt-0.5 shrink-0 text-secondary-light" />
+          <p>
+            {t.contact.hoursValue}<br />
+            {t.contact.closedValue}
+          </p>
+        </div>
+      </address>
     </div>
   </div>
 
-  <!-- Bottom Bar -->
   <div
-    class="max-w-7xl mx-auto px-6 md:px-16 mt-16 md:mt-24 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left"
+    class="container-page mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-center text-xs tracking-wide text-white/50 md:flex-row md:text-left"
   >
-    <p class="text-white/40 text-xs font-sans tracking-wide">
-      © {currentYear} {business.name}. {copy.footer.rights}
-    </p>
-    <p class="text-white/40 text-xs font-sans tracking-wide uppercase">
-      {copy.footer.tagline}
-    </p>
+    <p>© {currentYear} {business.name}. {t.footer.rights}</p>
+    <p class="uppercase">{t.footer.tagline}</p>
+    <a
+      href={alternates[other]}
+      hreflang={other}
+      lang={htmlLang[other]}
+      class="font-semibold text-white/75 transition-colors hover:text-white"
+    >
+      {t.switchTo}
+    </a>
   </div>
 </footer>

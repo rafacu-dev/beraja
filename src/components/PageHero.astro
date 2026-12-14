@@ -1,0 +1,91 @@
+---
+/** Hero for service and city pages: breadcrumb, H1, intro and calls to action. */
+import { ArrowRight, ChevronRight, MapPin, Phone, Star } from 'lucide-react';
+import { ui } from '../data/content';
+import { business, phoneHref, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+  h1: string;
+  intro: string;
+  breadcrumbs: { name: string; path: string }[];
+}
+
+const { locale, h1, intro, breadcrumbs } = Astro.props;
+const t = ui[locale];
+---
+
+<section class="relative overflow-hidden bg-primary text-white">
+  <div class="bg-blueprint absolute inset-0" aria-hidden="true"></div>
+  <div
+    class="absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-secondary/25 blur-[120px]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="container-page relative py-12 md:py-16 lg:py-20">
+    <nav aria-label={t.page.breadcrumbLabel} class="mb-8">
+      <ol class="flex flex-wrap items-center gap-2 text-sm text-white/60">
+        {
+          breadcrumbs.map((crumb, index) => {
+            const isLast = index === breadcrumbs.length - 1;
+            return (
+              <li class="flex items-center gap-2">
+                {isLast ? (
+                  <span aria-current="page" class="text-white/90">
+                    {crumb.name}
+                  </span>
+                ) : (
+                  <>
+                    <a href={crumb.path} class="transition-colors hover:text-white">
+                      {crumb.name}
+                    </a>
+                    <ChevronRight size={14} />
+                  </>
+                )}
+              </li>
+            );
+          })
+        }
+      </ol>
+    </nav>
+
+    <div class="grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-20">
+      <div>
+        <p class="text-label-caps mb-5 inline-flex items-center gap-2 text-secondary-light">
+          <MapPin size={15} />
+          {t.page.basedIn}
+        </p>
+        <h1 class="text-display-xl text-balance">{h1}</h1>
+        <p class="text-body-lg mt-6 max-w-2xl text-white/78">{intro}</p>
+
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href={phoneHref()} class="btn btn-primary px-7 py-4">
+            <Phone size={17} />
+            {`${t.cta.call} ${business.phone}`}
+          </a>
+          <a href="#contact" class="btn btn-outline-light px-7 py-4">
+            {t.cta.estimate}
+            <ArrowRight size={17} />
+          </a>
+        </div>
+      </div>
+
+      <ul class="grid gap-px border border-white/15 bg-white/15 text-sm">
+        <li class="flex items-center gap-4 bg-primary px-5 py-4">
+          <span class="flex shrink-0 text-secondary-light" aria-hidden="true">
+            {[0, 1, 2, 3, 4].map(() => <Star size={15} fill="currentColor" strokeWidth={0} />)}
+          </span>
+          <span class="text-white/85">
+            <strong class="font-semibold text-white">{business.googleRating.value}</strong> · {t.trust.rating}
+          </span>
+        </li>
+        <li class="bg-primary px-5 py-4 text-white/85">
+          <strong class="font-semibold text-white">{business.yearsExperience}</strong> {t.trust.years}
+        </li>
+        <li class="bg-primary px-5 py-4 text-white/85">{t.topbar.hours}</li>
+        <li class="bg-primary px-5 py-4 text-secondary-light">{t.trust.bilingual}</li>
+      </ul>
+    </div>
+  </div>
+</section>

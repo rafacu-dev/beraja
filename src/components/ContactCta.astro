@@ -1,0 +1,95 @@
+---
+import { Clock, MapPin, Phone } from 'lucide-react';
+import { ui } from '../data/content';
+import { business, phoneHref, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+  heading?: string;
+  body?: string;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const { heading = t.contact.heading, body = t.contact.body } = Astro.props;
+---
+
+<section id="contact" class="relative overflow-hidden bg-primary py-20 text-white md:py-28">
+  <div class="bg-blueprint absolute inset-0" aria-hidden="true"></div>
+  <div
+    class="absolute -bottom-48 -left-32 h-[480px] w-[480px] rounded-full bg-secondary/25 blur-[120px]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="container-page relative grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-20">
+    <div data-animate="fade-up">
+      <p class="text-label-caps mb-4 flex items-center gap-3 text-secondary-light">
+        <span class="h-px w-8 bg-secondary-light/60"></span>
+        {t.contact.eyebrow}
+      </p>
+      <h2 class="text-display-lg text-white">{heading}</h2>
+      <p class="text-body-lg mt-5 max-w-xl text-white/75">{body}</p>
+
+      <a href={phoneHref()} class="group mt-9 inline-flex items-center gap-5">
+        <span class="grid h-16 w-16 shrink-0 place-items-center bg-secondary text-white transition-colors group-hover:bg-secondary-dark">
+          <Phone size={26} />
+        </span>
+        <span>
+          <span class="text-label-caps block text-white/60">{t.cta.callNow}</span>
+          <span class="font-display text-4xl leading-tight text-white sm:text-5xl">
+            {business.phone}
+          </span>
+        </span>
+      </a>
+    </div>
+
+    <address
+      data-animate="fade-up"
+      class="grid gap-px border border-white/15 bg-white/15 not-italic"
+      style="transition-delay: 120ms"
+    >
+      <div class="flex gap-4 bg-primary p-6">
+        <Phone size={20} className="mt-1 shrink-0 text-secondary-light" />
+        <div>
+          <p class="text-label-caps mb-2 text-white/55">{t.contact.phoneLabel}</p>
+          <ul class="flex flex-col gap-1 text-lg">
+            {
+              business.phones.map((phone) => (
+                <li>
+                  <a href={phoneHref(phone)} class="transition-colors hover:text-secondary-light">
+                    {phone}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-primary p-6">
+        <MapPin size={20} className="mt-1 shrink-0 text-secondary-light" />
+        <div>
+          <p class="text-label-caps mb-2 text-white/55">{t.contact.addressLabel}</p>
+          <a
+            href={business.mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-lg transition-colors hover:text-secondary-light"
+          >
+            {business.name}<br />
+            {business.address.street}<br />
+            {`${business.address.city}, ${business.address.region} ${business.address.postalCode}`}
+          </a>
+        </div>
+      </div>
+      <div class="flex gap-4 bg-primary p-6">
+        <Clock size={20} className="mt-1 shrink-0 text-secondary-light" />
+        <div>
+          <p class="text-label-caps mb-2 text-white/55">{t.contact.hoursLabel}</p>
+          <p class="text-lg">{t.contact.hoursValue}</p>
+          <p class="text-white/60">{t.contact.closedValue}</p>
+        </div>
+      </div>
+    </address>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+import { Award, Languages, MapPin, Star } from 'lucide-react';
+import { ui } from '../data/content';
+import { business, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale].trust;
+
+const items = [
+  {
+    Icon: Star,
+    value: business.googleRating.value,
+    title: t.rating,
+    note: t.ratingNote.replace('{count}', String(business.googleRating.count)),
+  },
+  { Icon: Award, value: business.yearsExperience, title: t.years, note: t.yearsNote },
+  { Icon: MapPin, value: null, title: t.local, note: t.localNote },
+  { Icon: Languages, value: null, title: t.bilingual, note: t.bilingualNote },
+];
+---
+
+<section class="border-b border-primary/10 bg-white">
+  <ul class="container-page grid grid-cols-2 lg:grid-cols-4">
+    {
+      items.map(({ Icon, value, title, note }, index) => (
+        <li
+          class:list={[
+            'flex items-start gap-4 py-7 pr-4 lg:py-9',
+            index % 2 === 1 && 'pl-4 lg:pl-0',
+            index > 0 && 'lg:border-l lg:border-primary/10 lg:pl-8',
+            index > 1 && 'border-t border-primary/10 lg:border-t-0',
+          ]}
+        >
+          <span class="hidden h-11 w-11 shrink-0 place-items-center bg-sage text-secondary-dark sm:grid">
+            <Icon size={20} />
+          </span>
+          <div>
+            <p class="font-display text-[22px] leading-tight text-primary sm:text-2xl">
+              {value && <span class="mr-1.5 text-secondary-dark">{value}</span>}
+              {title}
+            </p>
+            <p class="mt-1 text-sm text-primary/65">{note}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>

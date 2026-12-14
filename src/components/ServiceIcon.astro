@@ -1,0 +1,24 @@
+---
+import { Bath, CookingPot, House, Layers, PanelsTopLeft, SquarePlus } from 'lucide-react';
+import type { ServiceKey } from '../data/types';
+
+interface Props {
+  service: ServiceKey;
+  size?: number;
+}
+
+const { service, size = 22 } = Astro.props;
+
+const icons = {
+  kitchen: CookingPot,
+  bathroom: Bath,
+  cabinets: PanelsTopLeft,
+  home: House,
+  additions: SquarePlus,
+  flooring: Layers,
+};
+
+const Icon = icons[service];
+---
+
+<Icon size={size} strokeWidth={1.6} />

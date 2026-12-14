@@ -1,0 +1,46 @@
+---
+import { ArrowRight, CircleCheck } from 'lucide-react';
+import BeforeAfter from './BeforeAfter.astro';
+import SectionHeading from './SectionHeading.astro';
+import { getService, ui } from '../data/content';
+import type { Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const kitchen = getService(locale, 'kitchen');
+---
+
+<section id="work" class="bg-sage py-20 md:py-28">
+  <div class="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+    <div>
+      <SectionHeading eyebrow={t.work.eyebrow} heading={t.work.heading} body={t.work.body} />
+
+      <ul class="mt-9 flex flex-col gap-4" data-animate="fade-up">
+        {
+          t.work.benefits.map((benefit) => (
+            <li class="text-body-md flex items-start gap-3.5 text-primary/90">
+              <CircleCheck size={22} className="mt-0.5 shrink-0 text-secondary" />
+              {benefit}
+            </li>
+          ))
+        }
+      </ul>
+
+      <a href={kitchen.path} class="btn btn-outline-dark mt-10" data-animate="fade-up">
+        {kitchen.linkLabel}
+        <ArrowRight size={16} />
+      </a>
+    </div>
+
+    <div
+      data-animate="scale-in"
+      class="mx-auto w-full max-w-lg shadow-[0_30px_80px_rgba(23,32,29,0.22)] lg:max-w-none"
+    >
+      <BeforeAfter locale={locale} />
+    </div>
+  </div>
+</section>

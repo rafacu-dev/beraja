@@ -1,0 +1,42 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { ui } from '../data/content';
+import type { Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+  /** Set to false on pages that already have the "process" anchor elsewhere. */
+  anchor?: boolean;
+}
+
+const { locale, anchor = true } = Astro.props;
+const t = ui[locale].process;
+---
+
+<section id={anchor ? 'process' : undefined} class="bg-white py-20 md:py-28">
+  <div class="container-page">
+    <SectionHeading eyebrow={t.eyebrow} heading={t.heading} body={t.body} />
+
+    <ol class="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 md:mt-16 lg:grid-cols-5">
+      {
+        t.steps.map((step, index) => (
+          <li
+            data-animate="fade-up"
+            style={`transition-delay: ${index * 80}ms`}
+            class="relative border-t-2 border-primary/10 pt-7"
+          >
+            <span
+              class="absolute -top-px left-0 h-0.5 w-14 bg-secondary"
+              aria-hidden="true"
+            />
+            <span class="font-display text-5xl leading-none text-secondary/85" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <h3 class="mt-4 text-lg font-semibold text-primary">{step.title}</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-primary/70">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

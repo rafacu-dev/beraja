@@ -1,0 +1,49 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Areas from '../Areas.astro';
+import ContactCta from '../ContactCta.astro';
+import Faq from '../Faq.astro';
+import Hero from '../Hero.astro';
+import Process from '../Process.astro';
+import Services from '../Services.astro';
+import TrustBar from '../TrustBar.astro';
+import Why from '../Why.astro';
+import Work from '../Work.astro';
+import { ui } from '../../data/content';
+import { homeAlternates, homePath, type Locale } from '../../data/site';
+import { businessNode, faqNode, webPageNode, websiteNode } from '../../lib/schema';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const path = homePath(locale);
+
+const schema = [
+  businessNode(locale),
+  websiteNode(),
+  webPageNode({ locale, path, title: t.meta.title, description: t.meta.description }),
+  faqNode(path, t.faq.items),
+];
+---
+
+<Layout
+  locale={locale}
+  title={t.meta.title}
+  description={t.meta.description}
+  path={path}
+  alternates={homeAlternates}
+  schema={schema}
+>
+  <Hero locale={locale} />
+  <TrustBar locale={locale} />
+  <Services locale={locale} />
+  <Work locale={locale} />
+  <Process locale={locale} />
+  <Why locale={locale} />
+  <Areas locale={locale} />
+  <Faq eyebrow={t.faq.eyebrow} heading={t.faq.heading} items={t.faq.items} anchor />
+  <ContactCta locale={locale} />
+</Layout>

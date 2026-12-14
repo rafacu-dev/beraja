@@ -1,0 +1,31 @@
+---
+import AreaPage from '../components/pages/AreaPage.astro';
+import ServicePage from '../components/pages/ServicePage.astro';
+import { getAreas, getServices } from '../data/content';
+import type { AreaKey, ServiceKey } from '../data/types';
+
+type Props = { type: 'service'; key: ServiceKey } | { type: 'area'; key: AreaKey };
+
+export function getStaticPaths() {
+  return [
+    ...getServices('en').map((service) => ({
+      params: { slug: service.slug },
+      props: { type: 'service', key: service.key },
+    })),
+    ...getAreas('en').map((area) => ({
+      params: { slug: area.slug },
+      props: { type: 'area', key: area.key },
+    })),
+  ];
+}
+
+const props = Astro.props as Props;
+---
+
+{
+  props.type === 'service' ? (
+    <ServicePage locale="en" serviceKey={props.key} />
+  ) : (
+    <AreaPage locale="en" areaKey={props.key} />
+  )
+}

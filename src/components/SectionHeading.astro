@@ -1,0 +1,48 @@
+---
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  body?: string;
+  /** Heading level. Defaults to h2. */
+  as?: 'h2' | 'h3';
+  onDark?: boolean;
+  align?: 'left' | 'center';
+  class?: string;
+}
+
+const {
+  eyebrow,
+  heading,
+  body,
+  as: Tag = 'h2',
+  onDark = false,
+  align = 'left',
+  class: className,
+} = Astro.props;
+---
+
+<div
+  data-animate="fade-up"
+  class:list={['max-w-3xl', align === 'center' && 'mx-auto text-center', className]}
+>
+  {
+    eyebrow && (
+      <p
+        class:list={[
+          'text-label-caps mb-4 flex items-center gap-3',
+          align === 'center' && 'justify-center',
+          onDark ? 'text-secondary-light' : 'text-secondary-dark',
+        ]}
+      >
+        <span class:list={['h-px w-8', onDark ? 'bg-secondary-light/60' : 'bg-secondary-dark/50']} />
+        {eyebrow}
+      </p>
+    )
+  }
+  <Tag class:list={['text-display-lg', onDark ? 'text-white' : 'text-primary']}>{heading}</Tag>
+  {
+    body && (
+      <p class:list={['text-body-lg mt-5', onDark ? 'text-white/72' : 'text-primary/72']}>{body}</p>
+    )
+  }
+</div>

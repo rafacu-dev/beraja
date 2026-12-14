@@ -1,0 +1,84 @@
+---
+import { Picture } from 'astro:assets';
+import { ChevronsLeftRight } from 'lucide-react';
+import beforeImage from '../assets/before.jpg';
+import afterImage from '../assets/after.jpg';
+import { ui } from '../data/content';
+import type { Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale].work;
+const sizes = '(min-width: 1024px) 560px, 92vw';
+const widths = [368, 552, 736];
+---
+
+<div
+  data-before-after-slider
+  class="relative aspect-[4/5] w-full cursor-ew-resize touch-pan-y select-none overflow-hidden bg-surface-dim focus-visible:outline-4"
+  role="slider"
+  tabindex="0"
+  aria-label={t.sliderLabel}
+  aria-orientation="horizontal"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  aria-valuenow="50"
+  aria-valuetext="50%"
+>
+  <Picture
+    src={afterImage}
+    alt={t.afterAlt}
+    formats={['avif', 'webp']}
+    widths={widths}
+    sizes={sizes}
+    loading="lazy"
+    draggable="false"
+    class="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_62%]"
+  />
+  <span
+    data-before-after-after-label
+    class="text-label-caps absolute right-4 top-4 z-10 bg-white/85 px-3 py-1.5 text-primary backdrop-blur-sm transition-opacity"
+  >
+    {t.after}
+  </span>
+
+  <div
+    data-before-after-before
+    class="pointer-events-none absolute inset-0"
+    style="clip-path: inset(0 50% 0 0)"
+  >
+    <Picture
+      src={beforeImage}
+      alt={t.beforeAlt}
+      formats={['avif', 'webp']}
+      widths={widths}
+      sizes={sizes}
+      loading="lazy"
+      draggable="false"
+      class="absolute inset-0 h-full w-full object-cover object-[50%_62%]"
+    />
+  </div>
+  <span
+    data-before-after-before-label
+    class="text-label-caps absolute left-4 top-4 z-10 bg-primary/85 px-3 py-1.5 text-white transition-opacity"
+  >
+    {t.before}
+  </span>
+
+  <div data-before-after-handle class="absolute inset-y-0 z-20 w-0.5 bg-white" style="left: 50%">
+    <div
+      class="absolute left-1/2 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-secondary text-white shadow-lg ring-4 ring-white/40"
+    >
+      <ChevronsLeftRight size={20} />
+    </div>
+  </div>
+
+  <span
+    class="pointer-events-none absolute bottom-4 left-1/2 z-10 -translate-x-1/2 bg-primary/75 px-3 py-1.5 text-xs font-semibold tracking-wide text-white"
+  >
+    {t.hint}
+  </span>
+</div>

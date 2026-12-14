@@ -1,0 +1,46 @@
+---
+/** Sticky sidebar card with name, address, phone and hours. */
+import { Clock, MapPin, Phone } from 'lucide-react';
+import { ui } from '../data/content';
+import { business, phoneHref, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+---
+
+<aside class="border border-primary/10 bg-white p-7 shadow-[0_18px_55px_rgba(23,32,29,0.08)] lg:sticky lg:top-28">
+  <p class="text-label-caps mb-2 text-secondary-dark">{t.contact.eyebrow}</p>
+  <p class="text-headline-sm text-primary">{t.page.ctaHeading}</p>
+
+  <a href={phoneHref()} class="btn btn-primary mt-6 w-full py-4">
+    <Phone size={17} />
+    {business.phone}
+  </a>
+
+  <address class="mt-7 flex flex-col gap-4 border-t border-primary/10 pt-6 text-[15px] not-italic text-primary/80">
+    <a
+      href={business.mapUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex gap-3 transition-colors hover:text-secondary-dark"
+    >
+      <MapPin size={18} className="mt-0.5 shrink-0 text-secondary" />
+      <span>
+        <strong class="font-semibold text-primary">{business.name}</strong><br />
+        {business.address.street}<br />
+        {`${business.address.city}, ${business.address.region} ${business.address.postalCode}`}
+      </span>
+    </a>
+    <p class="flex gap-3">
+      <Clock size={18} className="mt-0.5 shrink-0 text-secondary" />
+      <span>
+        {t.contact.hoursValue}<br />
+        {t.contact.closedValue}
+      </span>
+    </p>
+  </address>
+</aside>

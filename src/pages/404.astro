@@ -1,0 +1,47 @@
+---
+import { ArrowRight } from 'lucide-react';
+import Layout from '../layouts/Layout.astro';
+import { getServices, ui } from '../data/content';
+import { homePath, type Locale } from '../data/site';
+
+// A static site serves one 404 page for every URL, so it shows both languages.
+const blocks: Locale[] = ['en', 'es'];
+---
+
+<Layout
+  locale="en"
+  title={ui.en.notFound.title}
+  description={ui.en.notFound.body}
+  path="/404/"
+  noindex
+>
+  <section class="bg-surface py-20 md:py-28">
+    <div class="container-page grid gap-14 md:grid-cols-2">
+      {
+        blocks.map((locale) => {
+          const t = ui[locale];
+          return (
+            <div lang={locale}>
+              <p class="text-label-caps mb-4 text-secondary-dark">404</p>
+              <h1 class="text-display-lg text-primary">{t.notFound.heading}</h1>
+              <p class="text-body-lg mt-5 text-primary/72">{t.notFound.body}</p>
+              <a href={homePath(locale)} class="btn btn-primary mt-8">
+                {t.notFound.home}
+                <ArrowRight size={16} />
+              </a>
+              <ul class="mt-8 flex flex-col gap-2.5">
+                {getServices(locale).map((service) => (
+                  <li>
+                    <a href={service.path} class="text-primary/80 underline-offset-4 hover:text-secondary-dark hover:underline">
+                      {service.linkLabel}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })
+      }
+    </div>
+  </section>
+</Layout>

@@ -1,107 +1,155 @@
 ---
+import '@fontsource-variable/eb-garamond/wght.css';
+import '@fontsource-variable/eb-garamond/wght-italic.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
 import '../styles/global.css';
-import { absoluteUrl, content } from '../data/site';
+import displayFontUrl from '@fontsource-variable/eb-garamond/files/eb-garamond-latin-wght-normal.woff2?url';
+import sansFontUrl from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileCallBar from '../components/MobileCallBar.astro';
+import LangSuggest from '../components/LangSuggest.astro';
+import { ui } from '../data/content';
+import {
+  absoluteUrl,
+  business,
+  homeAlternates,
+  htmlLang,
+  ogLocale,
+  type Alternates,
+  type Locale,
+} from '../data/site';
 
 interface Props {
-  title?: string;
-  description?: string;
-  keywords?: string;
-  lang?: string;
-  canonicalPath?: string;
-  alternatePaths?: Record<string, string>;
-  structuredData?: unknown;
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Canonical path of this page, with leading and trailing slash. */
+  path: string;
+  /** Path of this page in each language. Defaults to the two home pages. */
+  alternates?: Alternates;
+  /** schema.org nodes, output as a single JSON-LD @graph. */
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
 }
 
 const {
-  title = 'Beraja Remodeling | Construction & Remodeling in Gainesville, FL',
-  description = 'Kitchen, bathroom, and whole-home remodeling for Gainesville, FL and surrounding communities. Built with clear communication, premium materials, and careful project management.',
-  keywords,
-  lang = 'en-US',
-  canonicalPath = '/en/',
-  alternatePaths = {
-    en: content.en.path,
-    es: content.es.path,
-    'x-default': '/',
-  },
-  structuredData,
+  locale,
+  title,
+  description,
+  path,
+  alternates = homeAlternates,
+  schema = [],
+  noindex = false,
 } = Astro.props;
 
-const canonicalUrl = absoluteUrl(canonicalPath);
-const ogLocale = lang.startsWith('es') ? 'es_US' : 'en_US';
-const jsonLd = structuredData ? (Array.isArray(structuredData) ? structuredData : [structuredData]) : [];
+const t = ui[locale];
+const otherLocale: Locale = locale === 'en' ? 'es' : 'en';
+const canonicalUrl = absoluteUrl(path);
+const ogImage = absoluteUrl('/og-image.jpg');
+const jsonLd = schema.length ? { '@context': 'https://schema.org', '@graph': schema } : null;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={htmlLang[locale]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
     <meta name="description" content={description} />
-    {keywords && <meta name="keywords" content={keywords} />}
-    <meta name="theme-color" content="#17201d" />
-    <link rel="canonical" href={canonicalUrl} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+    />
     {
-      Object.entries(alternatePaths).map(([hrefLang, path]) => (
-        <link rel="alternate" hreflang={hrefLang} href={absoluteUrl(path)} />
-      ))
+      !noindex && (
+        <>
+          <link rel="canonical" href={canonicalUrl} />
+          <link rel="alternate" hreflang="en" href={absoluteUrl(alternates.en)} />
+          <link rel="alternate" hreflang="es" href={absoluteUrl(alternates.es)} />
+          <link rel="alternate" hreflang="x-default" href={absoluteUrl(alternates.en)} />
+        </>
+      )
     }
+
+    <!-- Local signals -->
+    <meta name="geo.region" content="US-FL" />
+    <meta name="geo.placename" content={`${business.address.city}, ${business.address.regionName}`} />
+    <meta name="geo.position" content={`${business.geo.latitude};${business.geo.longitude}`} />
+    <meta name="ICBM" content={`${business.geo.latitude}, ${business.geo.longitude}`} />
+
+    <!-- Social sharing -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.shortName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    <meta property="og:locale:alternate" content={ogLocale[otherLocale]} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.hero.imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <title>{title}</title>
-    {
-      jsonLd.map((item) => (
-        <script type="application/ld+json" set:html={JSON.stringify(item)} />
-      ))
-    }
-    <!-- Google Fonts preconnect -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <meta name="theme-color" content="#17201d" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link rel="preload" as="font" type="font/woff2" href={displayFontUrl} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={sansFontUrl} crossorigin />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
   </head>
-  <body>
-    <slot />
+  <body class="selection:bg-secondary selection:text-white">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-3 focus:text-primary"
+    >
+      {t.skipToContent}
+    </a>
+    <Header locale={locale} alternates={alternates} />
+    <main id="main" class="w-full">
+      <slot />
+    </main>
+    <Footer locale={locale} alternates={alternates} />
+    <MobileCallBar locale={locale} />
+    <LangSuggest locale={locale} alternates={alternates} />
+
     <script>
-      const setBeforeAfterPosition = (slider: HTMLElement, percentage: number) => {
+      // ── Before / after slider ──────────────────────────────
+      const setPosition = (slider: HTMLElement, percentage: number) => {
         const position = Math.max(0, Math.min(100, percentage));
-        const beforeImage = slider.querySelector<HTMLElement>('[data-before-after-before]');
+        const before = slider.querySelector<HTMLElement>('[data-before-after-before]');
         const handle = slider.querySelector<HTMLElement>('[data-before-after-handle]');
         const beforeLabel = slider.querySelector<HTMLElement>('[data-before-after-before-label]');
+        const afterLabel = slider.querySelector<HTMLElement>('[data-before-after-after-label]');
 
-        if (beforeImage) {
-          beforeImage.style.clipPath = `inset(0 ${100 - position}% 0 0)`;
-        }
-
-        if (handle) {
-          handle.style.left = `${position}%`;
-        }
-
-        if (beforeLabel) {
-          beforeLabel.style.opacity = position < 10 ? '0' : '1';
-        }
+        if (before) before.style.clipPath = `inset(0 ${100 - position}% 0 0)`;
+        if (handle) handle.style.left = `${position}%`;
+        if (beforeLabel) beforeLabel.style.opacity = position < 18 ? '0' : '1';
+        if (afterLabel) afterLabel.style.opacity = position > 82 ? '0' : '1';
 
         slider.setAttribute('aria-valuenow', String(Math.round(position)));
-        slider.setAttribute(
-          'aria-valuetext',
-          `${Math.round(position)} percent before image visible`
-        );
+        slider.setAttribute('aria-valuetext', `${Math.round(position)}%`);
       };
 
       document.querySelectorAll<HTMLElement>('[data-before-after-slider]').forEach((slider) => {
-        if (slider.dataset.beforeAfterReady === 'true') return;
-
-        slider.dataset.beforeAfterReady = 'true';
         let activePointerId: number | null = null;
 
         const updateFromClientX = (clientX: number) => {
           const rect = slider.getBoundingClientRect();
           const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
-          setBeforeAfterPosition(slider, (x / rect.width) * 100);
+          setPosition(slider, (x / rect.width) * 100);
         };
 
         slider.addEventListener('pointerdown', (event) => {
@@ -117,11 +165,9 @@ const jsonLd = structuredData ? (Array.isArray(structuredData) ? structuredData 
 
         const stopDragging = (event: PointerEvent) => {
           if (activePointerId !== event.pointerId) return;
-
           if (slider.hasPointerCapture(event.pointerId)) {
             slider.releasePointerCapture(event.pointerId);
           }
-
           activePointerId = null;
         };
 
@@ -133,27 +179,70 @@ const jsonLd = structuredData ? (Array.isArray(structuredData) ? structuredData 
 
         slider.addEventListener('keydown', (event) => {
           if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-
           event.preventDefault();
-          const currentPosition = Number(slider.getAttribute('aria-valuenow') || 50);
-          const nextPosition =
-            event.key === 'ArrowLeft' ? currentPosition - 5 : currentPosition + 5;
-          setBeforeAfterPosition(slider, nextPosition);
+          const current = Number(slider.getAttribute('aria-valuenow') || 50);
+          setPosition(slider, event.key === 'ArrowLeft' ? current - 5 : current + 5);
         });
       });
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
+      // ── Reveal on scroll ───────────────────────────────────
+      const animated = document.querySelectorAll('[data-animate]');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
               entry.target.classList.add('is-visible');
               observer.unobserve(entry.target);
+            });
+          },
+          { rootMargin: '0px 0px -40px 0px' }
+        );
+        animated.forEach((el) => observer.observe(el));
+      } else {
+        animated.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // ── Mobile menu: close after choosing a link or pressing Escape ──
+      const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
+      if (menu) {
+        menu.querySelectorAll('a').forEach((link) =>
+          link.addEventListener('click', () => {
+            menu.open = false;
+          })
+        );
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') menu.open = false;
+        });
+        document.addEventListener('click', (event) => {
+          if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+        });
+      }
+
+      // ── Language suggestion (never redirects; search engines see every page) ──
+      const suggest = document.querySelector<HTMLElement>('[data-lang-suggest]');
+      if (suggest) {
+        const wanted = suggest.dataset.langSuggest ?? '';
+        const preferred = (navigator.languages?.[0] ?? navigator.language ?? '').toLowerCase();
+        let dismissed = false;
+        try {
+          dismissed = localStorage.getItem('beraja-lang-suggest') === 'dismissed';
+        } catch {
+          // Storage unavailable: show the suggestion.
+        }
+        if (preferred.startsWith(wanted) && !dismissed) suggest.hidden = false;
+
+        suggest.querySelectorAll('[data-lang-dismiss]').forEach((el) =>
+          el.addEventListener('click', () => {
+            suggest.hidden = true;
+            try {
+              localStorage.setItem('beraja-lang-suggest', 'dismissed');
+            } catch {
+              // Ignore.
             }
-          });
-        },
-        { rootMargin: '-60px' }
-      );
-      document.querySelectorAll('[data-animate]').forEach((el) => observer.observe(el));
+          })
+        );
+      }
     </script>
   </body>
 </html>

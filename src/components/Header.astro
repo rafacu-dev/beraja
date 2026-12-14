@@ -1,0 +1,139 @@
+---
+import { Clock, Languages, MapPin, Menu, Phone } from 'lucide-react';
+import Logo from './Logo.astro';
+import { getServices, ui } from '../data/content';
+import {
+  business,
+  fullAddress,
+  homePath,
+  htmlLang,
+  phoneHref,
+  type Alternates,
+  type Locale,
+} from '../data/site';
+
+interface Props {
+  locale: Locale;
+  alternates: Alternates;
+}
+
+const { locale, alternates } = Astro.props;
+const t = ui[locale];
+const home = homePath(locale);
+const other: Locale = locale === 'en' ? 'es' : 'en';
+const services = getServices(locale);
+
+const navItems = [
+  { href: `${home}#services`, label: t.nav.services },
+  { href: `${home}#work`, label: t.nav.work },
+  { href: `${home}#process`, label: t.nav.process },
+  { href: `${home}#areas`, label: t.nav.areas },
+  { href: `${home}#faq`, label: t.nav.faq },
+  { href: `${home}#contact`, label: t.nav.contact },
+];
+---
+
+<div class="bg-primary-deep text-[13px] text-white/75">
+  <div class="container-page flex items-center justify-between gap-4 py-2">
+    <div class="flex min-w-0 items-center gap-5">
+      <a
+        href={business.mapUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-w-0 items-center gap-1.5 hover:text-white"
+      >
+        <MapPin size={14} className="shrink-0 text-secondary-light" />
+        <span class="truncate sm:hidden">{business.address.city}, {business.address.region}</span>
+        <span class="hidden truncate sm:inline">{fullAddress}</span>
+      </a>
+      <span class="hidden items-center gap-1.5 md:inline-flex">
+        <Clock size={14} className="shrink-0 text-secondary-light" />
+        {t.topbar.hours}
+      </span>
+    </div>
+    <div class="flex shrink-0 items-center gap-4">
+      <span class="hidden text-secondary-light lg:inline">{t.topbar.bilingual}</span>
+      <a
+        href={alternates[other]}
+        hreflang={other}
+        lang={htmlLang[other]}
+        class="inline-flex items-center gap-1.5 font-semibold text-white hover:text-secondary-light"
+      >
+        <Languages size={14} />
+        {t.switchTo}
+      </a>
+    </div>
+  </div>
+</div>
+
+<header class="sticky top-0 z-40 border-b border-primary/10 bg-surface/95 backdrop-blur">
+  <div class="container-page flex h-[72px] items-center justify-between gap-6">
+    <a href={home} aria-label={`${business.shortName} · ${t.nav.home}`}>
+      <Logo />
+    </a>
+
+    <nav class="hidden items-center gap-7 lg:flex" aria-label={t.nav.menu}>
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class="text-[15px] font-medium text-primary/80 transition-colors hover:text-secondary-dark"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={phoneHref()} class="btn btn-primary hidden whitespace-nowrap sm:inline-flex">
+        <Phone size={16} />
+        {business.phone}
+      </a>
+      <a
+        href={phoneHref()}
+        class="grid h-11 w-11 place-items-center bg-secondary text-white sm:hidden"
+        aria-label={`${t.cta.call} ${business.phone}`}
+      >
+        <Phone size={18} />
+      </a>
+
+      <details class="relative lg:hidden" data-mobile-menu>
+        <summary
+          class="grid h-11 w-11 place-items-center border border-primary/20 text-primary"
+          aria-label={t.nav.menu}
+        >
+          <Menu size={20} />
+        </summary>
+        <div
+          class="absolute right-0 top-full z-50 mt-3 w-[min(20rem,calc(100vw-2.5rem))] border border-primary/10 bg-white p-5 shadow-[0_24px_60px_rgba(23,32,29,0.18)]"
+        >
+          <nav class="flex flex-col" aria-label={t.nav.menu}>
+            {
+              navItems.map((item) => (
+                <a
+                  href={item.href}
+                  class="border-b border-primary/8 py-3 text-base font-medium text-primary"
+                >
+                  {item.label}
+                </a>
+              ))
+            }
+          </nav>
+          <p class="text-label-caps mt-5 mb-2 text-secondary-dark">{t.nav.services}</p>
+          <ul class="flex flex-col">
+            {
+              services.map((service) => (
+                <li>
+                  <a href={service.path} class="block py-1.5 text-[15px] text-primary/80">
+                    {service.name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

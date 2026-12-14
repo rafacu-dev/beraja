@@ -1,0 +1,44 @@
+---
+/**
+ * A small, dismissible suggestion shown to visitors whose browser prefers the
+ * other language. It never redirects, so search engines and users always get
+ * the URL they asked for.
+ */
+import { X } from 'lucide-react';
+import { ui } from '../data/content';
+import { htmlLang, type Alternates, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+  alternates: Alternates;
+}
+
+const { locale, alternates } = Astro.props;
+const t = ui[locale];
+const other: Locale = locale === 'en' ? 'es' : 'en';
+---
+
+<div
+  hidden
+  data-lang-suggest={other}
+  lang={htmlLang[other]}
+  class="fixed inset-x-3 bottom-[84px] z-50 flex items-center gap-3 border border-primary/10 bg-white p-3 pl-4 text-sm text-primary shadow-[0_18px_50px_rgba(23,32,29,0.22)] md:inset-x-auto md:bottom-6 md:left-6 md:max-w-md"
+>
+  <p class="flex-1">{t.langSuggest.text}</p>
+  <a
+    href={alternates[other]}
+    hreflang={other}
+    data-lang-dismiss
+    class="shrink-0 bg-primary px-3 py-2 text-xs font-bold uppercase tracking-wider text-white"
+  >
+    {t.langSuggest.action}
+  </a>
+  <button
+    type="button"
+    data-lang-dismiss
+    aria-label={t.langSuggest.dismiss}
+    class="grid h-8 w-8 shrink-0 place-items-center text-primary/60 hover:text-primary"
+  >
+    <X size={16} />
+  </button>
+</div>
