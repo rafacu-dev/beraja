@@ -120,17 +120,7 @@ const currentYear = new Date().getFullYear();
         </a>
         <div class="flex gap-3">
           <Phone size={18} className="mt-0.5 shrink-0 text-secondary-light" />
-          <ul class="flex flex-col gap-1">
-            {
-              business.phones.map((phone) => (
-                <li>
-                  <a href={phoneHref(phone)} class="transition-colors hover:text-white">
-                    {phone}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
+          <a href={phoneHref()} class="transition-colors hover:text-white">{business.phone}</a>
         </div>
         <div class="flex gap-3">
           <Clock size={18} className="mt-0.5 shrink-0 text-secondary-light" />

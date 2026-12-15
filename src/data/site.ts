@@ -19,7 +19,6 @@ export const business = {
   name: 'Beraja Remodeling LLC',
   shortName: 'Beraja Remodeling',
   phone: '(352) 246-3543',
-  phones: ['(352) 246-3543', '(352) 246-5346', '(352) 246-2103'],
   address: {
     street: '3006 NE 20th Way',
     city: 'Gainesville',

@@ -58,17 +58,9 @@ const { heading = t.contact.heading, body = t.contact.body } = Astro.props;
         <Phone size={20} className="mt-1 shrink-0 text-secondary-light" />
         <div>
           <p class="text-label-caps mb-2 text-white/55">{t.contact.phoneLabel}</p>
-          <ul class="flex flex-col gap-1 text-lg">
-            {
-              business.phones.map((phone) => (
-                <li>
-                  <a href={phoneHref(phone)} class="transition-colors hover:text-secondary-light">
-                    {phone}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
+          <a href={phoneHref()} class="text-lg transition-colors hover:text-secondary-light">
+            {business.phone}
+          </a>
         </div>
       </div>
       <div class="flex gap-4 bg-primary-deep/80 p-6">
