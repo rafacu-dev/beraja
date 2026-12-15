@@ -1,0 +1,132 @@
+---
+/** Home page kitchen gallery: a photo mosaic whose tiles open in a full-screen viewer. */
+import { getImage } from 'astro:assets';
+import { ArrowRight, ChevronLeft, ChevronRight, Phone, X } from 'lucide-react';
+import Photo from './Photo.astro';
+import SectionHeading from './SectionHeading.astro';
+import { getService, photoText, ui } from '../data/content';
+import { kitchenGallery, photos, type TileShape } from '../data/photos';
+import { business, phoneHref, type Locale } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const text = photoText[locale];
+const kitchen = getService(locale, 'kitchen');
+
+const shapeClass: Record<TileShape, string> = {
+  big: 'col-span-2 row-span-2',
+  tall: 'row-span-2',
+  wide: 'col-span-2',
+  std: '',
+};
+
+const tiles = await Promise.all(
+  kitchenGallery.map(async ({ photo, shape }) => {
+    const image = photos[photo];
+    const large = await getImage({
+      src: image,
+      width: Math.min(1600, image.width),
+      format: 'webp',
+    });
+    const spansTwoColumns = shape === 'big' || shape === 'wide';
+    return {
+      photo,
+      shape,
+      href: large.src,
+      alt: text[photo].alt,
+      caption: text[photo].caption,
+      sizes: spansTwoColumns
+        ? '(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw'
+        : '(min-width: 1280px) 300px, (min-width: 768px) 25vw, 50vw',
+    };
+  }),
+);
+---
+
+<section id="gallery" class="bg-surface py-16 md:py-24">
+  <div class="container-page">
+    <SectionHeading eyebrow={t.gallery.eyebrow} heading={t.gallery.heading} />
+
+    <ul
+      class="mt-10 grid grid-flow-dense auto-rows-[40vw] grid-cols-2 gap-2 sm:auto-rows-[190px] md:mt-12 md:grid-cols-4 md:gap-3 lg:auto-rows-[240px]"
+    >
+      {
+        tiles.map((tile) => (
+          <li class:list={['relative overflow-hidden bg-primary', shapeClass[tile.shape]]}>
+            <a
+              href={tile.href}
+              data-lightbox-item
+              data-alt={tile.alt}
+              data-caption={tile.caption}
+              class="group block h-full w-full"
+            >
+              <Photo
+                photo={tile.photo}
+                locale={locale}
+                sizes={tile.sizes}
+                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <span class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary-deep/85 to-transparent px-3 pb-3 pt-10 text-[13px] font-medium leading-snug text-white sm:px-4 sm:text-sm">
+                {tile.caption}
+              </span>
+              <span class="sr-only">{t.gallery.open}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-8 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <p class="max-w-xl text-[15px] leading-relaxed text-primary/65">{t.gallery.note}</p>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <a href={phoneHref()} class="btn btn-primary px-6 py-3.5">
+          <Phone size={16} />
+          {`${t.cta.call} ${business.phone}`}
+        </a>
+        <a href={kitchen.path} class="btn btn-outline-dark px-6 py-3.5">
+          {kitchen.linkLabel}
+          <ArrowRight size={16} />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <dialog
+    data-lightbox
+    aria-label={t.gallery.eyebrow}
+    class="m-0 h-dvh max-h-none w-screen max-w-none bg-primary-deep/95 p-0 text-white backdrop:bg-primary-deep"
+  >
+    <figure class="flex h-full w-full flex-col items-center justify-center gap-4 p-4 sm:p-12">
+      <img data-lightbox-image alt="" class="max-h-[80dvh] max-w-full object-contain" />
+      <figcaption data-lightbox-caption class="text-center text-base text-white/85"></figcaption>
+    </figure>
+    <button
+      type="button"
+      data-lightbox-close
+      aria-label={t.gallery.close}
+      class="absolute right-3 top-3 grid h-12 w-12 place-items-center bg-white/10 transition-colors hover:bg-white/25"
+    >
+      <X size={22} />
+    </button>
+    <button
+      type="button"
+      data-lightbox-prev
+      aria-label={t.gallery.prev}
+      class="absolute left-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center bg-white/10 transition-colors hover:bg-white/25 sm:left-4"
+    >
+      <ChevronLeft size={24} />
+    </button>
+    <button
+      type="button"
+      data-lightbox-next
+      aria-label={t.gallery.next}
+      class="absolute right-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center bg-white/10 transition-colors hover:bg-white/25 sm:right-4"
+    >
+      <ChevronRight size={24} />
+    </button>
+  </dialog>
+</section>

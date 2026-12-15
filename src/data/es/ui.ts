@@ -8,12 +8,14 @@ export const ui: UiContent = {
     title: 'Contratista de Remodelación en Gainesville, FL | Beraja Remodeling',
     description:
       'Beraja Remodeling, contratista de remodelación en Gainesville, FL: cocinas, baños, gabinetes, topes, pisos y adiciones en el condado de Alachua. (352) 246-3543.',
+    ogImageAlt:
+      'Cocina remodelada con gabinetes verde oscuro, isla con apariencia de mármol, fregadero tipo farmhouse y pisos de madera',
   },
   nav: {
     home: 'Inicio',
+    gallery: 'Galería',
     services: 'Servicios',
     work: 'Proyectos',
-    process: 'Proceso',
     areas: 'Áreas de servicio',
     faq: 'Preguntas',
     contact: 'Contacto',
@@ -23,7 +25,7 @@ export const ui: UiContent = {
     call: 'Llamar',
     callNow: 'Llamar ahora',
     estimate: 'Solicitar estimado',
-    seeWork: 'Ver nuestros proyectos',
+    seeIdeas: 'Ver ideas de cocinas',
     directions: 'Cómo llegar',
     reviews: 'Leer nuestras reseñas en Google',
     learnMore: 'Más información',
@@ -39,10 +41,7 @@ export const ui: UiContent = {
     h1Lead: 'Remodelación de cocinas, baños y casas en ',
     h1Accent: 'Gainesville, FL',
     body:
-      'Beraja Remodeling es un equipo local y bilingüe que planifica y construye cocinas, baños, gabinetes a la medida, topes y remodelaciones completas de casas para propietarios de Gainesville y el condado de Alachua.',
-    imageAlt:
-      'Cocina remodelada con gabinetes verde oscuro, isla con apariencia de mármol, fregadero tipo farmhouse y pisos de madera',
-    imageCaption: 'Remodelación de cocinas',
+      'Cocinas, baños, gabinetes a la medida y topes para casas en Gainesville y todo el condado de Alachua.',
   },
   trust: {
     rating: 'Calificación en Google',
@@ -54,17 +53,25 @@ export const ui: UiContent = {
     bilingual: 'Español e inglés',
     bilingualNote: 'Un equipo bilingüe de principio a fin',
   },
+  gallery: {
+    eyebrow: 'Ideas de cocinas',
+    heading: 'Elige la cocina que quieres. La construimos en Gainesville.',
+    note:
+      'Fotos de inspiración para ayudarte a elegir un estilo. Muéstranos la que te gusta y planeamos la tuya.',
+    open: 'Ver más grande',
+    close: 'Cerrar',
+    prev: 'Foto anterior',
+    next: 'Foto siguiente',
+  },
   services: {
     eyebrow: 'Lo que hacemos',
     heading: 'Servicios de remodelación en Gainesville y el condado de Alachua',
     body:
-      'Un solo equipo para todo el trabajo. Ya sea que necesites una cocina nueva, una ducha walk-in o una renovación interior completa, nos encargamos de la planificación, la construcción y los acabados, y te mantenemos al tanto en todo momento.',
+      'Un solo equipo para todo el trabajo, desde la planificación hasta los acabados.',
   },
   work: {
     eyebrow: 'Antes y después',
     heading: 'De un espacio vacío a la cocina donde todos se reúnen.',
-    body:
-      'Una buena remodelación tiene que verse bien y funcionar mejor: más luz, una distribución que fluye, almacenamiento mejor pensado y acabados que se siguen viendo bien años después de la entrega.',
     before: 'Antes',
     after: 'Después',
     beforeAlt:
@@ -82,63 +89,29 @@ export const ui: UiContent = {
   process: {
     eyebrow: 'Cómo trabajamos',
     heading: 'Un proceso claro, desde la primera visita hasta el recorrido final',
-    body:
-      'La mayoría de los problemas en una remodelación vienen de un alcance poco claro y de una mala comunicación. Nuestro proceso está hecho para eliminar ambos.',
     steps: [
-      {
-        title: 'Llamada y primera visita',
-        text: 'Cuéntanos lo que tienes en mente. Vamos a tu casa, vemos el espacio, tomamos medidas y escuchamos cómo quieres usarlo.',
-      },
-      {
-        title: 'Alcance y estimado por escrito',
-        text: 'Recibes un estimado claro y por escrito que detalla lo que está incluido, para que sepas qué estás pagando antes de que empiece el trabajo.',
-      },
-      {
-        title: 'Selecciones y calendario',
-        text: 'Te ayudamos a elegir gabinetes, topes, losas y grifería, confirmamos los tiempos de entrega y fijamos una fecha de inicio y un calendario.',
-      },
-      {
-        title: 'Construcción',
-        text: 'La demolición, las instalaciones internas (rough-in), los gabinetes, las losas y los acabados se hacen en el orden correcto, y te informamos con regularidad a medida que se completa cada etapa.',
-      },
-      {
-        title: 'Recorrido final',
-        text: 'Recorremos contigo el proyecto terminado, resolvemos la lista de detalles pendientes y dejamos el espacio limpio y listo para usar.',
-      },
+      { title: 'Llamada y primera visita', text: 'Visitamos, medimos y te escuchamos.' },
+      { title: 'Estimado por escrito', text: 'Alcance y precio claros antes de empezar.' },
+      { title: 'Selecciones y calendario', text: 'Eliges gabinetes, topes y losas. Fijamos la fecha de inicio.' },
+      { title: 'Construcción', text: 'Trabajo en el orden correcto, con avances regulares.' },
+      { title: 'Recorrido final', text: 'Revisamos cada detalle contigo.' },
     ],
   },
   why: {
     eyebrow: 'Por qué Beraja',
     heading: 'Un equipo de Gainesville que llega, se comunica y termina.',
-    body:
-      'Estamos lo bastante cerca para llegar rápido a tu puerta y tenemos la experiencia para dirigir el proyecto. Propietarios de Gainesville, Alachua, Newberry y High Springs nos llaman por un trabajo organizado, honesto y con acabados cuidados.',
     points: [
-      {
-        title: 'Locales de Gainesville',
-        text: 'Tenemos nuestra sede en el noreste de Gainesville y trabajamos en todo el condado de Alachua.',
-      },
-      {
-        title: 'Alcance claro, precios honestos',
-        text: 'Un estimado por escrito antes de empezar el trabajo, y una conversación contigo antes de cualquier cambio.',
-      },
-      {
-        title: 'Calidad en los acabados',
-        text: 'Gabinetes a nivel, líneas de losas que cierran limpias y detalles de molduras que hacen que el espacio se sienta completo.',
-      },
-      {
-        title: 'Español e inglés',
-        text: 'Habla de tu proyecto en el idioma que te resulte más cómodo.',
-      },
+      { title: 'Locales de Gainesville', text: 'Con sede en el noreste de Gainesville.' },
+      { title: 'Alcance claro, precios honestos', text: 'Un estimado por escrito antes de empezar.' },
+      { title: 'Calidad en los acabados', text: 'Gabinetes a nivel, losas bien alineadas, molduras limpias.' },
+      { title: 'Español e inglés', text: 'Háblanos en el idioma que prefieras.' },
     ],
-    ratingHeading: 'Calificación de 5.0 en Google',
-    ratingBody:
-      'Mira lo que dicen los propietarios del área de Gainesville sobre sus cocinas, gabinetes y topes.',
   },
   areas: {
     eyebrow: 'Áreas de servicio',
     heading: 'Servimos a Gainesville y a las comunidades cercanas del norte de Florida',
     body:
-      'Nuestra base está en Gainesville, y la mayor parte de nuestro trabajo es dentro del condado de Alachua. También aceptamos proyectos en Ocala, Lake City y Jacksonville.',
+      'Nuestra base está en Gainesville. La mayor parte del trabajo es en el condado de Alachua, y también vamos a Ocala, Lake City y Jacksonville.',
     citiesLabel: 'Ciudades donde trabajamos',
     neighborhoodsLabel: 'Vecindarios y comunidades de Gainesville',
     neighborhoods: [
@@ -195,7 +168,7 @@ export const ui: UiContent = {
     eyebrow: 'Empecemos',
     heading: 'Cuéntanos sobre tu proyecto.',
     body:
-      'Llama para conversar sobre lo que tienes en mente. Coordinaremos una visita para ver el espacio, medir y preparar un estimado por escrito.',
+      'Llámanos. Visitamos tu casa, medimos y te damos un estimado por escrito.',
     phoneLabel: 'Teléfono',
     addressLabel: 'Dirección',
     hoursLabel: 'Horario',
@@ -213,6 +186,7 @@ export const ui: UiContent = {
   },
   page: {
     breadcrumbLabel: 'Ruta de navegación',
+    ideasLabel: 'Ideas de diseño',
     faqHeading: 'Preguntas frecuentes',
     relatedServices: 'Otros servicios de remodelación',
     otherAreas: 'Otras áreas donde trabajamos',

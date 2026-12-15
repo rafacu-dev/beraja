@@ -8,12 +8,14 @@ export const ui: UiContent = {
     title: 'Remodeling Contractor in Gainesville, FL | Beraja Remodeling',
     description:
       'Gainesville, FL remodeling contractor for kitchens, bathrooms, custom cabinets, countertops, flooring and additions. Serving Alachua County. Call (352) 246-3543.',
+    ogImageAlt:
+      'Remodeled kitchen with dark green cabinets, a marble-look island, farmhouse sink and wood floors',
   },
   nav: {
     home: 'Home',
+    gallery: 'Gallery',
     services: 'Services',
     work: 'Our Work',
-    process: 'Process',
     areas: 'Service Areas',
     faq: 'FAQ',
     contact: 'Contact',
@@ -23,7 +25,7 @@ export const ui: UiContent = {
     call: 'Call',
     callNow: 'Call now',
     estimate: 'Request an estimate',
-    seeWork: 'See our work',
+    seeIdeas: 'See kitchen ideas',
     directions: 'Get directions',
     reviews: 'Read our Google reviews',
     learnMore: 'Learn more',
@@ -39,10 +41,7 @@ export const ui: UiContent = {
     h1Lead: 'Kitchen, bath & home remodeling in ',
     h1Accent: 'Gainesville, FL',
     body:
-      'Beraja Remodeling is a local, bilingual crew that plans and builds kitchens, bathrooms, custom cabinets, countertops and whole-home renovations for homeowners across Gainesville and Alachua County.',
-    imageAlt:
-      'Remodeled kitchen with dark green cabinets, a marble-look island, farmhouse sink and wood floors',
-    imageCaption: 'Kitchen remodeling',
+      'Kitchens, bathrooms, custom cabinets and countertops for homes across Gainesville and Alachua County.',
   },
   trust: {
     rating: 'Google rating',
@@ -54,17 +53,24 @@ export const ui: UiContent = {
     bilingual: 'English & Español',
     bilingualNote: 'A bilingual team from start to finish',
   },
+  gallery: {
+    eyebrow: 'Kitchen ideas',
+    heading: 'Find the kitchen you want. We build it in Gainesville.',
+    note:
+      'Inspiration photos to help you pick a style. Show us the one you like and we will plan yours.',
+    open: 'View larger',
+    close: 'Close',
+    prev: 'Previous photo',
+    next: 'Next photo',
+  },
   services: {
     eyebrow: 'What we do',
     heading: 'Remodeling services in Gainesville and Alachua County',
-    body:
-      'One crew for the whole job. Whether you need a new kitchen, a walk-in shower or a full interior renovation, we handle the planning, the build and the finish work — and keep you informed the whole way.',
+    body: 'One crew for the whole job, from planning to finish work.',
   },
   work: {
     eyebrow: 'Before & after',
     heading: 'From an empty room to the kitchen everyone gathers in.',
-    body:
-      'A good remodel has to look right and work better: more light, a layout that flows, smarter storage, and finishes that still look good years after the reveal.',
     before: 'Before',
     after: 'After',
     beforeAlt: 'Empty room with wood floors and bare walls before the kitchen remodel',
@@ -81,63 +87,29 @@ export const ui: UiContent = {
   process: {
     eyebrow: 'How we work',
     heading: 'A clear process, from the first visit to the final walkthrough',
-    body:
-      'Most remodeling problems come from vague scope and poor communication. Our process is built to remove both.',
     steps: [
-      {
-        title: 'Call & first visit',
-        text: 'Tell us what you have in mind. We come to your home, look at the space, take measurements and listen to how you want to use it.',
-      },
-      {
-        title: 'Written scope & estimate',
-        text: 'You get a clear written estimate that spells out what is included, so you know what you are paying for before anything starts.',
-      },
-      {
-        title: 'Selections & schedule',
-        text: 'We help you choose cabinets, countertops, tile and fixtures, confirm lead times, and set a start date and schedule.',
-      },
-      {
-        title: 'Build',
-        text: 'Demolition, rough-in, cabinets, tile and finish work happen in the right order, with regular updates as each stage is completed.',
-      },
-      {
-        title: 'Walkthrough',
-        text: 'We walk the finished project with you, handle the punch list and leave the space clean and ready to use.',
-      },
+      { title: 'Call & first visit', text: 'We visit, measure and listen.' },
+      { title: 'Written estimate', text: 'A clear scope and price before work starts.' },
+      { title: 'Selections & schedule', text: 'Pick cabinets, countertops and tile. Set a start date.' },
+      { title: 'Build', text: 'Work done in the right order, with regular updates.' },
+      { title: 'Walkthrough', text: 'We check every detail with you.' },
     ],
   },
   why: {
     eyebrow: 'Why Beraja',
     heading: 'A Gainesville crew that shows up, communicates and finishes.',
-    body:
-      'We are close enough to be at your door quickly and experienced enough to lead the project. Homeowners across Gainesville, Alachua, Newberry and High Springs call us for work that is organized, honest and carefully finished.',
     points: [
-      {
-        title: 'Local to Gainesville',
-        text: 'We are based in northeast Gainesville and work throughout Alachua County.',
-      },
-      {
-        title: 'Clear scope, honest pricing',
-        text: 'A written estimate before work begins, and a conversation with you before anything changes.',
-      },
-      {
-        title: 'Finish quality',
-        text: 'Cabinets set level, tile lines that land cleanly, and trim details that make the room feel complete.',
-      },
-      {
-        title: 'English and Spanish',
-        text: 'Talk through your project in the language you are most comfortable with.',
-      },
+      { title: 'Local to Gainesville', text: 'Based in northeast Gainesville.' },
+      { title: 'Clear scope, honest pricing', text: 'A written estimate before work begins.' },
+      { title: 'Finish quality', text: 'Level cabinets, clean tile lines, tidy trim.' },
+      { title: 'English and Spanish', text: 'Talk to us in either language.' },
     ],
-    ratingHeading: 'Rated 5.0 on Google',
-    ratingBody:
-      'See what Gainesville-area homeowners say about their kitchens, cabinets and countertops.',
   },
   areas: {
     eyebrow: 'Service areas',
     heading: 'Serving Gainesville and nearby North Florida communities',
     body:
-      'Our home base is Gainesville, and most of our work is within Alachua County. We also take on projects in Ocala, Lake City and Jacksonville.',
+      'Based in Gainesville. Most of our work is in Alachua County, and we also travel to Ocala, Lake City and Jacksonville.',
     citiesLabel: 'Cities we serve',
     neighborhoodsLabel: 'Gainesville neighborhoods and communities',
     neighborhoods: [
@@ -193,8 +165,7 @@ export const ui: UiContent = {
   contact: {
     eyebrow: 'Get started',
     heading: 'Tell us about your project.',
-    body:
-      'Call to talk through what you have in mind. We will set up a visit to see the space, measure and prepare a written estimate.',
+    body: 'Call us. We will visit, measure and give you a written estimate.',
     phoneLabel: 'Phone',
     addressLabel: 'Address',
     hoursLabel: 'Hours',
@@ -212,6 +183,7 @@ export const ui: UiContent = {
   },
   page: {
     breadcrumbLabel: 'Breadcrumb',
+    ideasLabel: 'Design ideas',
     faqHeading: 'Frequently asked questions',
     relatedServices: 'Other remodeling services',
     otherAreas: 'Other areas we serve',

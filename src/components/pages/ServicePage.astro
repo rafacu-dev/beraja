@@ -1,16 +1,16 @@
 ---
-import { Picture } from 'astro:assets';
 import { ArrowRight } from 'lucide-react';
 import Layout from '../../layouts/Layout.astro';
 import ContactCard from '../ContactCard.astro';
 import ContactCta from '../ContactCta.astro';
 import Faq from '../Faq.astro';
 import PageHero from '../PageHero.astro';
+import Photo from '../Photo.astro';
 import Process from '../Process.astro';
 import SectionHeading from '../SectionHeading.astro';
 import ServiceIcon from '../ServiceIcon.astro';
-import kitchenImage from '../../assets/after.jpg';
-import { getAreas, getService, getServices, ui } from '../../data/content';
+import { getAreas, getService, getServices, photoText, ui } from '../../data/content';
+import { servicePhotos } from '../../data/photos';
 import { business, homePath, type Locale } from '../../data/site';
 import type { ServiceKey } from '../../data/types';
 import {
@@ -32,7 +32,7 @@ const t = ui[locale];
 const service = getService(locale, serviceKey);
 const related = getServices(locale).filter((item) => item.key !== serviceKey);
 const areas = getAreas(locale);
-const showKitchenImage = serviceKey === 'kitchen' || serviceKey === 'cabinets';
+const pagePhotos = servicePhotos[serviceKey];
 
 const breadcrumbs = [
   { name: t.nav.home, path: homePath(locale) },
@@ -68,7 +68,34 @@ const schema = [
   alternates={service.alternates}
   schema={schema}
 >
-  <PageHero locale={locale} h1={service.h1} intro={service.intro} breadcrumbs={breadcrumbs} />
+  <PageHero
+    locale={locale}
+    h1={service.h1}
+    intro={service.intro}
+    breadcrumbs={breadcrumbs}
+    photo={pagePhotos.cover}
+  />
+
+  <section class="bg-surface pt-3 lg:pt-4" aria-label={t.page.ideasLabel}>
+    <ul class="grid grid-cols-3 gap-2 px-2 lg:gap-4 lg:px-4">
+      {
+        pagePhotos.more.map((photo) => (
+          <li class="relative overflow-hidden bg-primary">
+            <Photo
+              photo={photo}
+              locale={locale}
+              sizes="(min-width: 1024px) 33vw, 34vw"
+              class="aspect-[4/3] w-full object-cover"
+            />
+            <span class="pointer-events-none absolute inset-x-0 bottom-0 hidden bg-gradient-to-t from-primary-deep/85 to-transparent px-4 pb-3 pt-10 text-sm font-medium text-white sm:block">
+              {photoText[locale][photo].caption}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="container-page pt-3 text-[13px] text-primary/55">{t.gallery.note}</p>
+  </section>
 
   <section class="bg-surface py-20 md:py-24">
     <div class="container-page">
@@ -98,28 +125,13 @@ const schema = [
     <div class="container-page grid gap-14 lg:grid-cols-[1fr_22rem] lg:gap-20">
       <div class="flex max-w-3xl flex-col gap-14">
         {
-          service.sections.map((section, index) => (
-            <>
-              <div data-animate="fade-up">
-                <h2 class="text-headline-lg text-primary">{section.heading}</h2>
-                {section.paragraphs.map((paragraph) => (
-                  <p class="text-body-lg mt-5 text-primary/75">{paragraph}</p>
-                ))}
-              </div>
-              {index === 0 && showKitchenImage && (
-                <figure data-animate="scale-in">
-                  <Picture
-                    src={kitchenImage}
-                    alt={t.hero.imageAlt}
-                    formats={['avif', 'webp']}
-                    widths={[368, 552, 736]}
-                    sizes="(min-width: 1024px) 736px, 92vw"
-                    loading="lazy"
-                    class="aspect-[16/10] w-full object-cover object-[50%_66%]"
-                  />
-                </figure>
-              )}
-            </>
+          service.sections.map((section) => (
+            <div data-animate="fade-up">
+              <h2 class="text-headline-lg text-primary">{section.heading}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p class="text-body-lg mt-5 text-primary/75">{paragraph}</p>
+              ))}
+            </div>
           ))
         }
       </div>

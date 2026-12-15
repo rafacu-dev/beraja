@@ -1,3 +1,5 @@
+import type { PhotoKey } from './photos';
+
 export interface Faq {
   q: string;
   a: string;
@@ -32,7 +34,8 @@ export interface ServiceContent {
   intro: string;
   /** Home page card. */
   cardText: string;
-  cardPoints: string[];
+  /** One short line shown over the service photo. */
+  cardShort: string;
   /** Keyword-rich anchor text used for internal links. */
   linkLabel: string;
   includesHeading: string;
@@ -58,12 +61,12 @@ export interface UiContent {
   /** Label for the link that switches to the other language. */
   switchTo: string;
   skipToContent: string;
-  meta: { title: string; description: string };
+  meta: { title: string; description: string; ogImageAlt: string };
   nav: {
     home: string;
+    gallery: string;
     services: string;
     work: string;
-    process: string;
     areas: string;
     faq: string;
     contact: string;
@@ -73,7 +76,7 @@ export interface UiContent {
     call: string;
     callNow: string;
     estimate: string;
-    seeWork: string;
+    seeIdeas: string;
     directions: string;
     reviews: string;
     learnMore: string;
@@ -87,8 +90,6 @@ export interface UiContent {
     h1Lead: string;
     h1Accent: string;
     body: string;
-    imageAlt: string;
-    imageCaption: string;
   };
   trust: {
     rating: string;
@@ -101,11 +102,20 @@ export interface UiContent {
     bilingual: string;
     bilingualNote: string;
   };
+  gallery: {
+    eyebrow: string;
+    heading: string;
+    /** Tells visitors the photos are style ideas, not finished Beraja projects. */
+    note: string;
+    open: string;
+    close: string;
+    prev: string;
+    next: string;
+  };
   services: { eyebrow: string; heading: string; body: string };
   work: {
     eyebrow: string;
     heading: string;
-    body: string;
     before: string;
     after: string;
     beforeAlt: string;
@@ -117,16 +127,12 @@ export interface UiContent {
   process: {
     eyebrow: string;
     heading: string;
-    body: string;
     steps: { title: string; text: string }[];
   };
   why: {
     eyebrow: string;
     heading: string;
-    body: string;
     points: { title: string; text: string }[];
-    ratingHeading: string;
-    ratingBody: string;
   };
   areas: {
     eyebrow: string;
@@ -159,6 +165,8 @@ export interface UiContent {
   /** Shared labels for the service and city page templates. */
   page: {
     breadcrumbLabel: string;
+    /** Label above the photo strip on service pages. */
+    ideasLabel: string;
     faqHeading: string;
     relatedServices: string;
     otherAreas: string;
@@ -172,3 +180,5 @@ export interface UiContent {
   langSuggest: { text: string; action: string; dismiss: string };
   notFound: { title: string; heading: string; body: string; home: string };
 }
+
+export type PhotoText = Record<PhotoKey, { alt: string; caption: string }>;

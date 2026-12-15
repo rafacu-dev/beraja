@@ -1,13 +1,24 @@
 import { homePath, pagePath, type Alternates, type Locale } from './site';
-import type { AreaContent, AreaKey, ServiceContent, ServiceKey, UiContent } from './types';
+import type {
+  AreaContent,
+  AreaKey,
+  PhotoText,
+  ServiceContent,
+  ServiceKey,
+  UiContent,
+} from './types';
 import { ui as uiEn } from './en/ui';
 import { ui as uiEs } from './es/ui';
 import { services as servicesEn } from './en/services';
 import { services as servicesEs } from './es/services';
 import { areas as areasEn } from './en/areas';
 import { areas as areasEs } from './es/areas';
+import { photoText as photoTextEn } from './en/photos';
+import { photoText as photoTextEs } from './es/photos';
 
 export const ui: Record<Locale, UiContent> = { en: uiEn, es: uiEs };
+
+export const photoText: Record<Locale, PhotoText> = { en: photoTextEn, es: photoTextEs };
 
 /** Display order across the site. */
 export const serviceKeys: ServiceKey[] = [

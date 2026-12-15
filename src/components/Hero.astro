@@ -1,8 +1,8 @@
 ---
-import { Picture } from 'astro:assets';
-import { ArrowRight, MapPin, Phone, Star } from 'lucide-react';
-import heroImage from '../assets/after.jpg';
+import { ArrowDown, MapPin, Phone, Star } from 'lucide-react';
+import Photo from './Photo.astro';
 import { ui } from '../data/content';
+import { heroPhoto } from '../data/photos';
 import { business, phoneHref, type Locale } from '../data/site';
 
 interface Props {
@@ -13,35 +13,48 @@ const { locale } = Astro.props;
 const t = ui[locale];
 ---
 
-<section class="relative overflow-hidden bg-primary text-white">
-  <div class="bg-blueprint absolute inset-0" aria-hidden="true"></div>
+<section class="relative isolate overflow-hidden bg-primary-deep text-white">
+  <!-- Phones: the photo sits on top, uncovered. Wide screens: it fills the section behind the text. -->
+  <div class="relative lg:absolute lg:inset-0 lg:-z-20">
+    <Photo
+      photo={heroPhoto}
+      locale={locale}
+      eager
+      widths={[640, 960, 1280, 1600, 2000, 2400]}
+      sizes="100vw"
+      class="aspect-[4/3] w-full object-cover sm:aspect-[2/1] lg:aspect-auto lg:h-full"
+    />
+    <div
+      class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-primary-deep to-transparent lg:hidden"
+      aria-hidden="true"
+    >
+    </div>
+  </div>
   <div
-    class="absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-secondary/25 blur-[120px]"
+    class="absolute inset-0 -z-10 hidden bg-gradient-to-r from-primary-deep/95 via-primary-deep/70 to-transparent lg:block"
     aria-hidden="true"
   >
   </div>
 
-  <div
-    class="container-page relative grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:py-24"
-  >
-    <div>
-      <p class="text-label-caps mb-6 inline-flex items-center gap-2 text-secondary-light">
+  <div class="container-page pb-12 pt-6 sm:pt-8 lg:flex lg:min-h-[680px] lg:flex-col lg:justify-center lg:py-24">
+    <div class="max-w-2xl">
+      <p class="text-label-caps mb-5 inline-flex items-center gap-2 text-secondary-light">
         <MapPin size={15} />
         {t.hero.eyebrow}
       </p>
       <h1 class="text-display-xl text-balance">
         {t.hero.h1Lead}<em class="text-secondary-light">{t.hero.h1Accent}</em>
       </h1>
-      <p class="text-body-lg mt-6 max-w-xl text-white/78">{t.hero.body}</p>
+      <p class="text-body-lg mt-5 max-w-xl text-white/85">{t.hero.body}</p>
 
-      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
         <a href={phoneHref()} class="btn btn-primary px-7 py-4">
           <Phone size={17} />
           {`${t.cta.call} ${business.phone}`}
         </a>
-        <a href="#work" class="btn btn-outline-light px-7 py-4">
-          {t.cta.seeWork}
-          <ArrowRight size={17} />
+        <a href="#gallery" class="btn btn-outline-light px-7 py-4">
+          {t.cta.seeIdeas}
+          <ArrowDown size={17} />
         </a>
       </div>
 
@@ -49,7 +62,7 @@ const t = ui[locale];
         href={business.mapUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="mt-9 inline-flex items-center gap-3 text-sm text-white/75 transition-colors hover:text-white"
+        class="mt-8 inline-flex items-center gap-3 text-sm text-white/80 transition-colors hover:text-white"
       >
         <span class="flex text-secondary-light" aria-hidden="true">
           {[0, 1, 2, 3, 4].map(() => <Star size={16} fill="currentColor" strokeWidth={0} />)}
@@ -59,28 +72,5 @@ const t = ui[locale];
         </span>
       </a>
     </div>
-
-    <figure class="relative mx-auto w-full max-w-md lg:max-w-none">
-      <div
-        class="absolute inset-0 translate-x-4 translate-y-4 border border-secondary-light/40"
-        aria-hidden="true"
-      >
-      </div>
-      <Picture
-        src={heroImage}
-        alt={t.hero.imageAlt}
-        formats={['avif', 'webp']}
-        widths={[368, 552, 736]}
-        sizes="(min-width: 1024px) 520px, (min-width: 640px) 448px, 92vw"
-        loading="eager"
-        fetchpriority="high"
-        class="relative aspect-[4/5] w-full object-cover object-[50%_62%] shadow-[0_40px_90px_rgba(0,0,0,0.45)]"
-      />
-      <figcaption
-        class="text-label-caps absolute bottom-4 left-4 bg-primary/85 px-3 py-2 text-white backdrop-blur-sm"
-      >
-        {t.hero.imageCaption}
-      </figcaption>
-    </figure>
   </div>
 </section>

@@ -89,7 +89,7 @@ const jsonLd = schema.length ? { '@context': 'https://schema.org', '@graph': sch
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={t.hero.imageAlt} />
+    <meta property="og:image:alt" content={t.meta.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -184,6 +184,48 @@ const jsonLd = schema.length ? { '@context': 'https://schema.org', '@graph': sch
           setPosition(slider, event.key === 'ArrowLeft' ? current - 5 : current + 5);
         });
       });
+
+      // ── Photo viewer ───────────────────────────────────────
+      const viewer = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+      const viewerItems = [...document.querySelectorAll<HTMLAnchorElement>('[data-lightbox-item]')];
+
+      if (viewer && typeof viewer.showModal === 'function' && viewerItems.length > 0) {
+        const image = viewer.querySelector<HTMLImageElement>('[data-lightbox-image]');
+        const caption = viewer.querySelector<HTMLElement>('[data-lightbox-caption]');
+        let current = 0;
+
+        const show = (index: number) => {
+          current = (index + viewerItems.length) % viewerItems.length;
+          const item = viewerItems[current];
+          if (image) {
+            image.src = item.href;
+            image.alt = item.dataset.alt ?? '';
+          }
+          if (caption) caption.textContent = item.dataset.caption ?? '';
+        };
+
+        viewerItems.forEach((item, index) => {
+          item.addEventListener('click', (event) => {
+            // Leave modified clicks alone so "open in new tab" still works.
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            show(index);
+            viewer.showModal();
+          });
+        });
+
+        viewer.querySelector('[data-lightbox-close]')?.addEventListener('click', () => viewer.close());
+        viewer.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => show(current - 1));
+        viewer.querySelector('[data-lightbox-next]')?.addEventListener('click', () => show(current + 1));
+        viewer.addEventListener('click', (event) => {
+          const target = event.target as HTMLElement;
+          if (target === viewer || target.tagName === 'FIGURE') viewer.close();
+        });
+        viewer.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowLeft') show(current - 1);
+          if (event.key === 'ArrowRight') show(current + 1);
+        });
+      }
 
       // ── Reveal on scroll ───────────────────────────────────
       const animated = document.querySelectorAll('[data-animate]');

@@ -1,6 +1,8 @@
 ---
 import { Clock, MapPin, Phone } from 'lucide-react';
+import Photo from './Photo.astro';
 import { ui } from '../data/content';
+import { contactPhoto } from '../data/photos';
 import { business, phoneHref, type Locale } from '../data/site';
 
 interface Props {
@@ -14,13 +16,16 @@ const t = ui[locale];
 const { heading = t.contact.heading, body = t.contact.body } = Astro.props;
 ---
 
-<section id="contact" class="relative overflow-hidden bg-primary py-20 text-white md:py-28">
-  <div class="bg-blueprint absolute inset-0" aria-hidden="true"></div>
-  <div
-    class="absolute -bottom-48 -left-32 h-[480px] w-[480px] rounded-full bg-secondary/25 blur-[120px]"
-    aria-hidden="true"
-  >
-  </div>
+<section id="contact" class="relative isolate overflow-hidden bg-primary-deep py-16 text-white md:py-24">
+  <Photo
+    photo={contactPhoto}
+    locale={locale}
+    decorative
+    sizes="100vw"
+    widths={[640, 960, 1280, 1800]}
+    class="absolute inset-0 -z-20 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 -z-10 bg-primary-deep/75" aria-hidden="true"></div>
 
   <div class="container-page relative grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-20">
     <div data-animate="fade-up">
@@ -49,7 +54,7 @@ const { heading = t.contact.heading, body = t.contact.body } = Astro.props;
       class="grid gap-px border border-white/15 bg-white/15 not-italic"
       style="transition-delay: 120ms"
     >
-      <div class="flex gap-4 bg-primary p-6">
+      <div class="flex gap-4 bg-primary-deep/80 p-6">
         <Phone size={20} className="mt-1 shrink-0 text-secondary-light" />
         <div>
           <p class="text-label-caps mb-2 text-white/55">{t.contact.phoneLabel}</p>
@@ -66,7 +71,7 @@ const { heading = t.contact.heading, body = t.contact.body } = Astro.props;
           </ul>
         </div>
       </div>
-      <div class="flex gap-4 bg-primary p-6">
+      <div class="flex gap-4 bg-primary-deep/80 p-6">
         <MapPin size={20} className="mt-1 shrink-0 text-secondary-light" />
         <div>
           <p class="text-label-caps mb-2 text-white/55">{t.contact.addressLabel}</p>
@@ -82,7 +87,7 @@ const { heading = t.contact.heading, body = t.contact.body } = Astro.props;
           </a>
         </div>
       </div>
-      <div class="flex gap-4 bg-primary p-6">
+      <div class="flex gap-4 bg-primary-deep/80 p-6">
         <Clock size={20} className="mt-1 shrink-0 text-secondary-light" />
         <div>
           <p class="text-label-caps mb-2 text-white/55">{t.contact.hoursLabel}</p>

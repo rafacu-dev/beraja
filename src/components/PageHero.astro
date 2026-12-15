@@ -1,7 +1,9 @@
 ---
 /** Hero for service and city pages: breadcrumb, H1, intro and calls to action. */
 import { ArrowRight, ChevronRight, MapPin, Phone, Star } from 'lucide-react';
+import Photo from './Photo.astro';
 import { ui } from '../data/content';
+import type { PhotoKey } from '../data/photos';
 import { business, phoneHref, type Locale } from '../data/site';
 
 interface Props {
@@ -9,21 +11,29 @@ interface Props {
   h1: string;
   intro: string;
   breadcrumbs: { name: string; path: string }[];
+  photo: PhotoKey;
 }
 
-const { locale, h1, intro, breadcrumbs } = Astro.props;
+const { locale, h1, intro, breadcrumbs, photo } = Astro.props;
 const t = ui[locale];
 ---
 
-<section class="relative overflow-hidden bg-primary text-white">
-  <div class="bg-blueprint absolute inset-0" aria-hidden="true"></div>
+<section class="relative isolate overflow-hidden bg-primary-deep text-white">
+  <Photo
+    photo={photo}
+    locale={locale}
+    eager
+    widths={[640, 960, 1280, 1800]}
+    sizes="100vw"
+    class="absolute inset-0 -z-20 h-full w-full object-cover"
+  />
   <div
-    class="absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-secondary/25 blur-[120px]"
+    class="absolute inset-0 -z-10 bg-gradient-to-t from-primary-deep via-primary-deep/85 to-primary-deep/40 lg:bg-gradient-to-r lg:from-primary-deep/95 lg:via-primary-deep/80 lg:to-primary-deep/25"
     aria-hidden="true"
   >
   </div>
 
-  <div class="container-page relative py-12 md:py-16 lg:py-20">
+  <div class="container-page relative pb-12 pt-10 md:pb-16 md:pt-14 lg:pb-20 lg:pt-16">
     <nav aria-label={t.page.breadcrumbLabel} class="mb-8">
       <ol class="flex flex-wrap items-center gap-2 text-sm text-white/60">
         {
@@ -71,8 +81,8 @@ const t = ui[locale];
         </div>
       </div>
 
-      <ul class="grid gap-px border border-white/15 bg-white/15 text-sm">
-        <li class="flex items-center gap-4 bg-primary px-5 py-4">
+      <ul class="grid gap-px border border-white/15 bg-white/15 text-sm backdrop-blur-sm">
+        <li class="flex items-center gap-4 bg-primary-deep/85 px-5 py-4">
           <span class="flex shrink-0 text-secondary-light" aria-hidden="true">
             {[0, 1, 2, 3, 4].map(() => <Star size={15} fill="currentColor" strokeWidth={0} />)}
           </span>
@@ -80,11 +90,11 @@ const t = ui[locale];
             <strong class="font-semibold text-white">{business.googleRating.value}</strong> · {t.trust.rating}
           </span>
         </li>
-        <li class="bg-primary px-5 py-4 text-white/85">
+        <li class="bg-primary-deep/85 px-5 py-4 text-white/85">
           <strong class="font-semibold text-white">{business.yearsExperience}</strong> {t.trust.years}
         </li>
-        <li class="bg-primary px-5 py-4 text-white/85">{t.topbar.hours}</li>
-        <li class="bg-primary px-5 py-4 text-secondary-light">{t.trust.bilingual}</li>
+        <li class="bg-primary-deep/85 px-5 py-4 text-white/85">{t.topbar.hours}</li>
+        <li class="bg-primary-deep/85 px-5 py-4 text-secondary-light">{t.trust.bilingual}</li>
       </ul>
     </div>
   </div>

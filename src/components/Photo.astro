@@ -1,0 +1,44 @@
+---
+/** One stock photo from src/data/photos.ts, as responsive AVIF/WebP with localized alt text. */
+import { Picture } from 'astro:assets';
+import { photoText } from '../data/content';
+import { photos, type PhotoKey } from '../data/photos';
+import type { Locale } from '../data/site';
+
+interface Props {
+  photo: PhotoKey;
+  locale: Locale;
+  /** The `sizes` attribute: how wide the image is shown at each breakpoint. */
+  sizes: string;
+  widths?: number[];
+  class?: string;
+  /** Load right away and at high priority. Only for the image at the top of a page. */
+  eager?: boolean;
+  /** Background images that add no information get an empty alt. */
+  decorative?: boolean;
+}
+
+const {
+  photo,
+  locale,
+  sizes,
+  widths = [400, 640, 960, 1280],
+  class: className,
+  eager = false,
+  decorative = false,
+} = Astro.props;
+
+const image = photos[photo];
+const usableWidths = widths.filter((width) => width <= image.width);
+---
+
+<Picture
+  src={image}
+  alt={decorative ? '' : photoText[locale][photo].alt}
+  formats={['avif', 'webp']}
+  widths={usableWidths}
+  sizes={sizes}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  class={className}
+/>

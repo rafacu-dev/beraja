@@ -12,11 +12,7 @@ export const services: Record<ServiceKey, ServiceContent> = {
       'Desde renovar gabinetes y topes hasta desmantelar y reconstruir la cocina completa, Beraja Remodeling planifica y construye cocinas para casas en Gainesville y el condado de Alachua, con un solo equipo responsable del trabajo desde la primera medida hasta el recorrido final.',
     cardText:
       'Nuevas distribuciones, gabinetes a la medida, topes, backsplash, iluminación y pisos, pensados para la forma en que realmente cocinas.',
-    cardPoints: [
-      'Gabinetes a la medida y semi a la medida',
-      'Topes de cuarzo y granito',
-      'Backsplash, iluminación y pisos',
-    ],
+    cardShort: 'Distribución, gabinetes, topes e iluminación',
     linkLabel: 'Remodelación de cocinas en Gainesville',
     includesHeading: 'Lo que puede incluir una remodelación de cocina con nosotros',
     includes: [
@@ -98,11 +94,7 @@ export const services: Record<ServiceKey, ServiceContent> = {
       'Duchas walk-in, conversiones de bañera a ducha, vanities nuevos y remodelaciones completas de baños para casas del área de Gainesville, con la impermeabilización correcta detrás de las losas para que el baño resista la humedad de Florida.',
     cardText:
       'Duchas walk-in, conversiones de bañera, losas, vanities y grifería, con la impermeabilización bien hecha detrás de las losas.',
-    cardPoints: [
-      'Duchas walk-in y conversiones de bañera',
-      'Losas en pisos, paredes y nichos',
-      'Vanities, topes y grifería',
-    ],
+    cardShort: 'Duchas walk-in, losas y vanities',
     linkLabel: 'Remodelación de baños en Gainesville',
     includesHeading: 'Lo que puede incluir una remodelación de baño',
     includes: [
@@ -179,11 +171,7 @@ export const services: Record<ServiceKey, ServiceContent> = {
       'Gabinetes de cocina, vanities de baño, muebles empotrados y topes, medidos para tu espacio e instalados por el mismo equipo. Para propietarios que quieren una nueva imagen sin una remodelación completa, y también para renovaciones completas.',
     cardText:
       'Gabinetes y topes medidos para tu espacio: cocinas, vanities, lavanderías y muebles empotrados.',
-    cardPoints: [
-      'Gabinetes de cocina e islas',
-      'Vanities de baño y muebles empotrados',
-      'Topes de cuarzo y granito',
-    ],
+    cardShort: 'Medidos y hechos para tu espacio',
     linkLabel: 'Gabinetes a la medida en Gainesville',
     includesHeading: 'Trabajos de gabinetes y topes que hacemos',
     includes: [
@@ -260,11 +248,7 @@ export const services: Record<ServiceKey, ServiceContent> = {
       'Remodelaciones completas y renovaciones interiores para propietarios de Gainesville que quieren actualizar varios espacios a la vez, con un solo contratista que planifica la secuencia, dirige el trabajo y contesta el teléfono.',
     cardText:
       'Remodelaciones de toda la casa o de varios espacios, manejadas como un solo proyecto en lugar de cinco trabajos separados.',
-    cardPoints: [
-      'Renovaciones interiores y espacios abiertos',
-      'Drywall, molduras, puertas y pintura',
-      'Un calendario, un solo contacto',
-    ],
+    cardShort: 'Renovaciones de toda la casa o de varios espacios',
     linkLabel: 'Remodelación de casas en Gainesville',
     includesHeading: 'Lo que cubre una remodelación completa de casa',
     includes: [
@@ -342,11 +326,7 @@ export const services: Record<ServiceKey, ServiceContent> = {
       'Cuando te gustan tu lote y tu vecindario pero necesitas más espacio, una adición suele ser la mejor opción. Beraja Remodeling construye adiciones de cuartos, suites principales y espacios convertidos que parecen haber sido siempre parte de la casa.',
     cardText:
       'Más pies cuadrados sin mudarte: adiciones de cuartos, suites principales y garajes o porches convertidos.',
-    cardPoints: [
-      'Adiciones de habitaciones y baños',
-      'Suites principales y espacios para familiares',
-      'Conversiones de garajes y porches',
-    ],
+    cardShort: 'Adiciones, suites y conversiones',
     linkLabel: 'Adiciones de casas en Gainesville',
     includesHeading: 'Tipos de adiciones que construimos',
     includes: [
@@ -423,11 +403,7 @@ export const services: Record<ServiceKey, ServiceContent> = {
       'Piso de vinilo de lujo (LVP), porcelanato, madera y laminado instalados sobre un subpiso bien preparado, para un solo espacio, una planta completa o como parte de una remodelación más grande.',
     cardText:
       'Piso de vinilo de lujo (LVP), losas, madera y laminado, instalados sobre un subpiso bien preparado.',
-    cardPoints: [
-      'Vinilo de lujo (LVP) y laminado',
-      'Losas de porcelanato y cerámica',
-      'Madera sólida y de ingeniería',
-    ],
+    cardShort: 'Vinilo, losas, madera y laminado',
     linkLabel: 'Instalación de pisos en Gainesville',
     includesHeading: 'Pisos que instalamos',
     includes: [

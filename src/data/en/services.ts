@@ -12,11 +12,7 @@ export const services: Record<ServiceKey, ServiceContent> = {
       'From a cabinet and countertop refresh to a full gut-and-rebuild, Beraja Remodeling plans and builds kitchens for homes across Gainesville and Alachua County, with one crew responsible for the job from the first measurement to the final walkthrough.',
     cardText:
       'New layouts, custom cabinets, countertops, backsplash, lighting and flooring, built around how you actually cook.',
-    cardPoints: [
-      'Custom & semi-custom cabinets',
-      'Quartz & granite countertops',
-      'Backsplash, lighting & flooring',
-    ],
+    cardShort: 'Layouts, cabinets, countertops and lighting',
     linkLabel: 'Kitchen remodeling in Gainesville',
     includesHeading: 'What a kitchen remodel with us can include',
     includes: [
@@ -98,11 +94,7 @@ export const services: Record<ServiceKey, ServiceContent> = {
       'Walk-in showers, tub-to-shower conversions, new vanities and full bathroom renovations for Gainesville-area homes, built with proper waterproofing behind the tile so the bathroom holds up in Florida humidity.',
     cardText:
       'Walk-in showers, tub conversions, tile, vanities and fixtures, with waterproofing done properly behind the tile.',
-    cardPoints: [
-      'Walk-in showers & tub conversions',
-      'Tile floors, walls & niches',
-      'Vanities, tops & fixtures',
-    ],
+    cardShort: 'Walk-in showers, tile and vanities',
     linkLabel: 'Bathroom remodeling in Gainesville',
     includesHeading: 'What a bathroom remodel can include',
     includes: [
@@ -179,11 +171,7 @@ export const services: Record<ServiceKey, ServiceContent> = {
       'Kitchen cabinets, bathroom vanities, built-ins and countertops, measured to your room and installed by the same crew. For homeowners who want a new look without a full remodel, and for complete renovations alike.',
     cardText:
       'Cabinetry and countertops measured to your room: kitchens, vanities, laundry rooms and built-ins.',
-    cardPoints: [
-      'Kitchen cabinets & islands',
-      'Bathroom vanities & built-ins',
-      'Quartz & granite countertops',
-    ],
+    cardShort: 'Measured and built for your room',
     linkLabel: 'Custom cabinets in Gainesville',
     includesHeading: 'Cabinet and countertop work we do',
     includes: [
@@ -260,11 +248,7 @@ export const services: Record<ServiceKey, ServiceContent> = {
       'Whole-house renovations and interior remodeling for Gainesville homeowners who want to update several rooms at once, with one contractor planning the sequence, managing the work and answering the phone.',
     cardText:
       'Whole-house and multi-room renovations, managed as one project instead of five separate jobs.',
-    cardPoints: [
-      'Interior renovations & open layouts',
-      'Drywall, trim, doors & paint',
-      'One schedule, one point of contact',
-    ],
+    cardShort: 'Whole-house and multi-room renovations',
     linkLabel: 'Home remodeling in Gainesville',
     includesHeading: 'What whole-home remodeling covers',
     includes: [
@@ -342,11 +326,7 @@ export const services: Record<ServiceKey, ServiceContent> = {
       'When you like your lot and your neighborhood but need more room, an addition is often the better move. Beraja Remodeling builds room additions, primary suites and converted spaces that look like they were always part of the house.',
     cardText:
       'More square footage without moving: room additions, primary suites and converted garages or porches.',
-    cardPoints: [
-      'Bedroom & bathroom additions',
-      'Primary suites & in-law spaces',
-      'Garage & porch conversions',
-    ],
+    cardShort: 'Room additions, suites and conversions',
     linkLabel: 'Home additions in Gainesville',
     includesHeading: 'Types of additions we build',
     includes: [
@@ -423,11 +403,7 @@ export const services: Record<ServiceKey, ServiceContent> = {
       'Luxury vinyl plank, porcelain tile, hardwood and laminate installed over a properly prepared subfloor, for a single room, a whole floor, or as part of a larger remodel.',
     cardText:
       'Luxury vinyl plank, tile, hardwood and laminate, installed over a properly prepared subfloor.',
-    cardPoints: [
-      'Luxury vinyl plank & laminate',
-      'Porcelain & ceramic tile',
-      'Hardwood & engineered wood',
-    ],
+    cardShort: 'Vinyl plank, tile, hardwood and laminate',
     linkLabel: 'Flooring installation in Gainesville',
     includesHeading: 'Flooring we install',
     includes: [

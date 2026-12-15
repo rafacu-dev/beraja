@@ -1,7 +1,9 @@
 ---
 import { ArrowUpRight, ClipboardList, Languages, MapPin, Ruler, Star } from 'lucide-react';
+import Photo from './Photo.astro';
 import SectionHeading from './SectionHeading.astro';
 import { ui } from '../data/content';
+import { whyPhoto } from '../data/photos';
 import { business, type Locale } from '../data/site';
 
 interface Props {
@@ -13,64 +15,63 @@ const t = ui[locale];
 const icons = [MapPin, ClipboardList, Ruler, Languages];
 ---
 
-<section class="relative overflow-hidden bg-primary py-20 text-white md:py-28">
+<section class="relative overflow-hidden bg-primary py-16 text-white md:py-24">
   <div class="bg-blueprint absolute inset-0" aria-hidden="true"></div>
 
-  <div class="container-page relative grid gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
-    <div>
-      <SectionHeading eyebrow={t.why.eyebrow} heading={t.why.heading} body={t.why.body} onDark />
-
-      <div
-        data-animate="fade-up"
-        class="mt-10 border border-white/15 bg-white/[0.04] p-7 backdrop-blur-sm"
+  <div class="container-page relative grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+    <div class="relative" data-animate="scale-in">
+      <Photo
+        photo={whyPhoto}
+        locale={locale}
+        sizes="(min-width: 1024px) 480px, 92vw"
+        class="aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
+      />
+      <a
+        href={business.mapUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group absolute bottom-0 left-0 flex items-center gap-4 bg-primary-deep/95 px-5 py-4 backdrop-blur-sm"
       >
-        <div class="flex items-center gap-4">
-          <span class="font-display text-6xl leading-none text-white">
-            {business.googleRating.value}
+        <span class="font-display text-5xl leading-none text-white">
+          {business.googleRating.value}
+        </span>
+        <span>
+          <span class="flex text-secondary-light" aria-hidden="true">
+            {[0, 1, 2, 3, 4].map(() => <Star size={17} fill="currentColor" strokeWidth={0} />)}
           </span>
-          <div>
-            <span class="flex text-secondary-light" aria-hidden="true">
-              {[0, 1, 2, 3, 4].map(() => <Star size={20} fill="currentColor" strokeWidth={0} />)}
-            </span>
-            <p class="mt-1.5 text-sm text-white/70">
-              {t.trust.rating} · {
-                t.trust.ratingNote.replace('{count}', String(business.googleRating.count))
-              }
-            </p>
-          </div>
-        </div>
-        <p class="text-body-md mt-5 text-white/75">{t.why.ratingBody}</p>
-        <a
-          href={business.mapUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-button mt-6 inline-flex items-center gap-2 text-secondary-light transition-colors hover:text-white"
-        >
-          {t.cta.reviews}
-          <ArrowUpRight size={16} />
-        </a>
-      </div>
+          <span class="mt-1 flex items-center gap-1.5 text-sm text-white/80 transition-colors group-hover:text-white">
+            {t.cta.reviews}
+            <ArrowUpRight size={14} />
+          </span>
+        </span>
+      </a>
     </div>
 
-    <ul class="grid gap-px self-start border border-white/10 bg-white/10 sm:grid-cols-2">
-      {
-        t.why.points.map((point, index) => {
-          const Icon = icons[index % icons.length];
-          return (
-            <li
-              data-animate="fade-up"
-              style={`transition-delay: ${index * 80}ms`}
-              class="bg-primary p-7 lg:p-9"
-            >
-              <span class="grid h-12 w-12 place-items-center border border-secondary-light/40 text-secondary-light">
-                <Icon size={22} strokeWidth={1.6} />
-              </span>
-              <h3 class="text-headline-sm mt-6 text-white">{point.title}</h3>
-              <p class="mt-3 text-[15px] leading-relaxed text-white/70">{point.text}</p>
-            </li>
-          );
-        })
-      }
-    </ul>
+    <div>
+      <SectionHeading eyebrow={t.why.eyebrow} heading={t.why.heading} onDark />
+
+      <ul class="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+        {
+          t.why.points.map((point, index) => {
+            const Icon = icons[index % icons.length];
+            return (
+              <li
+                data-animate="fade-up"
+                style={`transition-delay: ${index * 80}ms`}
+                class="flex items-start gap-4"
+              >
+                <span class="grid h-11 w-11 shrink-0 place-items-center border border-secondary-light/40 text-secondary-light">
+                  <Icon size={20} strokeWidth={1.6} />
+                </span>
+                <div>
+                  <h3 class="text-lg font-semibold leading-snug text-white">{point.title}</h3>
+                  <p class="mt-1 text-[15px] leading-relaxed text-white/70">{point.text}</p>
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
   </div>
 </section>
