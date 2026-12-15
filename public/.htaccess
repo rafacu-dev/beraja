@@ -1,0 +1,13 @@
+# Beraja Remodeling on Hostinger (LiteSpeed reads Apache rules).
+# Hostinger already sends http to https, so that is not repeated here.
+
+# Serve the site's own "not found" page.
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# One address for every page: send www to the bare domain.
+RewriteCond %{HTTP_HOST} ^www\.berajaremodeling\.com$ [NC]
+RewriteRule ^ https://berajaremodeling.com%{REQUEST_URI} [R=301,L]
+</IfModule>
