@@ -180,6 +180,9 @@ export const ui: UiContent = {
     contactHeading: 'Contact',
     rights: 'All rights reserved.',
     tagline: 'Quality work you can trust',
+    creditAgency: 'Website designed & maintained by',
+    creditSoftware: 'Built by',
+    creditSoftwareNote: ', the software division of DreCom',
   },
   page: {
     breadcrumbLabel: 'Breadcrumb',

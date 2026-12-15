@@ -183,6 +183,9 @@ export const ui: UiContent = {
     contactHeading: 'Contacto',
     rights: 'Todos los derechos reservados.',
     tagline: 'Trabajo de calidad en el que puedes confiar',
+    creditAgency: 'Sitio web diseñado y mantenido por',
+    creditSoftware: 'Desarrollado por',
+    creditSoftwareNote: ', la división de software de DreCom',
   },
   page: {
     breadcrumbLabel: 'Ruta de navegación',

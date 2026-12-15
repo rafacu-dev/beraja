@@ -7,6 +7,7 @@ import {
   homePath,
   htmlLang,
   phoneHref,
+  siteCredit,
   type Alternates,
   type Locale,
 } from '../data/site';
@@ -156,4 +157,8 @@ const currentYear = new Date().getFullYear();
       {t.switchTo}
     </a>
   </div>
+
+  <p class="container-page mt-6 text-center text-xs tracking-wide text-white/50 md:text-left">
+    {`${t.footer.creditAgency} `}<a href={siteCredit.agency.url} target="_blank" rel="noopener" class="font-semibold text-white/75 underline-offset-4 transition-colors hover:text-white hover:underline">{siteCredit.agency.name}</a>{` · ${t.footer.creditSoftware} `}<a href={siteCredit.software.url} target="_blank" rel="noopener" class="font-semibold text-white/75 underline-offset-4 transition-colors hover:text-white hover:underline">{siteCredit.software.name}</a>{t.footer.creditSoftwareNote}
+  </p>
 </footer>

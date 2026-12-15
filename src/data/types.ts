@@ -161,6 +161,10 @@ export interface UiContent {
     contactHeading: string;
     rights: string;
     tagline: string;
+    /** Footer credit: "{creditAgency} DreCom LLC · {creditSoftware} Warasoft{creditSoftwareNote}". */
+    creditAgency: string;
+    creditSoftware: string;
+    creditSoftwareNote: string;
   };
   /** Shared labels for the service and city page templates. */
   page: {

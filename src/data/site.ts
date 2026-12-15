@@ -68,3 +68,9 @@ export function pagePath(locale: Locale, slug: string) {
 export type Alternates = Record<Locale, string>;
 
 export const homeAlternates: Alternates = { en: homePath('en'), es: homePath('es') };
+
+/** Who built and maintains this website; shown in the footer credit. */
+export const siteCredit = {
+  agency: { name: 'DreCom LLC', url: 'https://drecom.dev/' },
+  software: { name: 'Warasoft', url: 'https://warasoft.com/' },
+};
