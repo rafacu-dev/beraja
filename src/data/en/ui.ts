@@ -9,7 +9,7 @@ export const ui: UiContent = {
     description:
       'Gainesville, FL remodeling contractor for kitchens, bathrooms, custom cabinets, countertops, flooring and additions. Serving Alachua County. Call (352) 246-3543.',
     ogImageAlt:
-      'Remodeled kitchen with dark green cabinets, a marble-look island, farmhouse sink and wood floors',
+      'Beraja Remodeling LLC logo beside a white shaker kitchen with an oak island',
   },
   nav: {
     home: 'Home',

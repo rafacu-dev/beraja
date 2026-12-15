@@ -1,48 +1,24 @@
 ---
+/**
+ * The company logo, redrawn from the one on Beraja's van (see src/assets/brand).
+ * Always sits inside a link that carries the label, so the drawing itself is hidden
+ * from screen readers.
+ */
+import Horizontal from '../assets/brand/logo-horizontal.svg';
+import StackedOnDark from '../assets/brand/logo-stacked-on-dark.svg';
+
 interface Props {
-  /** Use on dark backgrounds. */
+  /** The stacked version in white and gold, for dark backgrounds. */
   onDark?: boolean;
 }
 
 const { onDark = false } = Astro.props;
 ---
 
-<span class="inline-flex items-center gap-3">
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 48 48"
-    width="42"
-    height="42"
-    aria-hidden="true"
-    class="shrink-0"
-  >
-    <rect width="48" height="48" fill={onDark ? '#a86131' : '#17201d'}></rect>
-    <path
-      d="M9 22 24 9l15 13"
-      fill="none"
-      stroke={onDark ? '#17201d' : '#f0c28d'}
-      stroke-width="2.6"
-      stroke-linecap="round"
-      stroke-linejoin="round"></path>
-    <path
-      d="M18 21.5v17M18 21.5h7.2a4.25 4.25 0 0 1 0 8.5H18m0 0h8.6a4.25 4.25 0 0 1 0 8.5H18"
-      fill="none"
-      stroke="#fff"
-      stroke-width="2.6"
-      stroke-linecap="round"
-      stroke-linejoin="round"></path>
-  </svg>
-  <span class="flex flex-col leading-none">
-    <span class:list={['font-display text-[26px] font-medium tracking-wide', onDark ? 'text-white' : 'text-primary']}>
-      Beraja
-    </span>
-    <span
-      class:list={[
-        'mt-1 text-[10px] font-bold uppercase tracking-[0.32em]',
-        onDark ? 'text-secondary-light' : 'text-secondary-dark',
-      ]}
-    >
-      Remodeling
-    </span>
-  </span>
-</span>
+{
+  onDark ? (
+    <StackedOnDark aria-hidden="true" class="block h-auto w-52" />
+  ) : (
+    <Horizontal aria-hidden="true" class="block h-10 w-auto sm:h-12" />
+  )
+}

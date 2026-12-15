@@ -9,7 +9,7 @@ export const ui: UiContent = {
     description:
       'Beraja Remodeling, contratista de remodelación en Gainesville, FL: cocinas, baños, gabinetes, topes, pisos y adiciones en el condado de Alachua. (352) 246-3543.',
     ogImageAlt:
-      'Cocina remodelada con gabinetes verde oscuro, isla con apariencia de mármol, fregadero tipo farmhouse y pisos de madera',
+      'Logo de Beraja Remodeling LLC junto a una cocina blanca estilo shaker con isla de roble',
   },
   nav: {
     home: 'Inicio',
